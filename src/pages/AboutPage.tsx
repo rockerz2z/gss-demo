@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -13,8 +14,20 @@ import { COMPANY, CORE_VALUES, PEOPLE_FRAMEWORK, QUALITY_CYCLE } from '../data/g
 import { SeoHead } from '../components/ui/SeoHead';
 import { CTASection } from '../components/sections/CTASection';
 import { PrimaryButton } from '../components/ui/Buttons';
+import { ImageMaskReveal, RevealText, SectionReveal } from '../components/ui/MotionPrimitives';
+
+const VALUE_IN_PRACTICE: Record<string, string> = {
+  Integrity: 'Transparent commercial proposals stating inclusions, exclusions and applicable statutory terms upfront.',
+  Discipline: 'Uniformed turnout, punctual shift handovers and consistent adherence to site post orders.',
+  Responsibility: 'Clear ownership of occurrence logs, complaint tracking and corrective follow-through.',
+  'Customer Focus': 'Regular review check-ins shaped around resident, employee or plant priorities.',
+  Safety: 'Prevention-first procedures, safe chemical handling, PPE and documented site inductions.',
+  Improvement: 'Using inspection observations and feedback loops to raise day-to-day standards.',
+};
 
 export function AboutPage() {
+  const [activeValue, setActiveValue] = useState(0);
+
   return (
     <>
       <SeoHead
@@ -44,8 +57,10 @@ export function AboutPage() {
                 About {COMPANY.shortName} &bull; Bengaluru, Karnataka
               </p>
               <h1 className="mt-4 font-display text-4xl font-bold leading-[1.03] text-navy-900 sm:text-5xl lg:text-[4rem]">
-                People. Property.
-                <span className="block text-brand-blue">Accountable Care.</span>
+                <RevealText immediate>People. Property.</RevealText>
+                <RevealText immediate delay={0.1} className="text-brand-blue">
+                  Accountable Care.
+                </RevealText>
               </h1>
             </div>
             <div className="space-y-4 lg:col-span-4 lg:pb-1">
@@ -62,14 +77,13 @@ export function AboutPage() {
 
           {/* Wide Full-Bleed Framed Photo Strip */}
           <div className="mt-10 grid gap-4 md:grid-cols-12">
-            <div className="overflow-hidden rounded-3xl border border-navy-900/10 md:col-span-8">
-              <img
+            <div className="md:col-span-8">
+              <ImageMaskReveal
                 src="/assets/industries/it-park-campus.webp"
                 alt="Modern Bengaluru commercial IT park campus"
-                width={1152}
-                height={864}
-                loading="eager"
-                className="aspect-[16/9] h-full w-full object-cover"
+                aspectClassName="aspect-[16/9] h-full"
+                className="rounded-3xl border border-navy-900/10"
+                priority
               />
             </div>
             <div className="flex flex-col justify-between rounded-3xl bg-[#041226] p-7 text-white md:col-span-4">
@@ -188,18 +202,35 @@ export function AboutPage() {
           </div>
 
           <div className="grid divide-y divide-navy-900/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
-            {CORE_VALUES.map((val, idx) => (
-              <div
-                key={val.title}
-                className="group border-b border-navy-900/10 p-6 transition-colors hover:bg-brand-blue-soft/45 sm:p-8 lg:odd:border-r lg:[&:nth-child(2)]:border-r lg:[&:nth-child(5)]:border-r"
-              >
-                <span className="font-display text-4xl font-bold text-navy-900/15 transition-colors group-hover:text-gold-500">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-3 font-display text-xl font-bold text-navy-900">{val.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-500">{val.description}</p>
-              </div>
-            ))}
+            {CORE_VALUES.map((val, idx) => {
+              const selected = activeValue === idx;
+              return (
+                <button
+                  key={val.title}
+                  type="button"
+                  onClick={() => setActiveValue(idx)}
+                  onMouseEnter={() => setActiveValue(idx)}
+                  className={`group border-b border-navy-900/10 p-6 text-left transition-colors sm:p-8 lg:odd:border-r lg:[&:nth-child(2)]:border-r lg:[&:nth-child(5)]:border-r ${
+                    selected ? 'bg-brand-blue-soft/65' : 'bg-white hover:bg-surface-bg'
+                  }`}
+                >
+                  <span
+                    className={`font-display text-4xl font-bold transition-colors ${
+                      selected ? 'text-gold-500' : 'text-navy-900/15 group-hover:text-gold-500'
+                    }`}
+                  >
+                    0{idx + 1}
+                  </span>
+                  <h3 className="mt-3 font-display text-xl font-bold text-navy-900">{val.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-500">{val.description}</p>
+                  {selected && (
+                    <p className="mt-3 border-t border-navy-900/10 pt-3 text-xs font-semibold leading-relaxed text-brand-blue">
+                      In practice: {VALUE_IN_PRACTICE[val.title]}
+                    </p>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -236,15 +267,15 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-12 grid gap-3 border-t border-white/15 pt-8 sm:grid-cols-5">
+          <SectionReveal className="mt-12 grid gap-3 border-t border-white/15 pt-8 sm:grid-cols-5">
             {QUALITY_CYCLE.map((c, idx) => (
-              <div key={c.stage} className="rounded-xl border border-gold-500/35 bg-[#071D39] p-4">
+              <div key={c.stage} className="rounded-xl border border-gold-500/35 bg-[#071D39] p-4 transition-colors hover:border-gold-400">
                 <p className="text-[11px] font-bold text-gold-400">0{idx + 1}</p>
                 <p className="mt-1 font-display text-sm font-bold text-white">{c.stage}</p>
                 <p className="mt-1 text-xs leading-snug text-slate-300">{c.detail}</p>
               </div>
             ))}
-          </div>
+          </SectionReveal>
         </div>
       </section>
 

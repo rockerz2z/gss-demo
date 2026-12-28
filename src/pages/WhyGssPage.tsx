@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronDown, ChevronRight } from 'lucide-react';
 import {
   COMPANY,
   WHY_CHOOSE_GSS,
@@ -12,7 +12,16 @@ import {
 import { SeoHead } from '../components/ui/SeoHead';
 import { CTASection } from '../components/sections/CTASection';
 import { PrimaryButton } from '../components/ui/Buttons';
-import { ARCHITECTURAL_EASE } from '../components/ui/MotionPrimitives';
+import { ARCHITECTURAL_EASE, RevealText } from '../components/ui/MotionPrimitives';
+
+const PILLAR_DETAILS: string[] = [
+  'Security, housekeeping, technical upkeep and amenities teams report through one aligned escalation line instead of disconnected vendors.',
+  'Post orders, zone frequencies and staffing ratios are drafted after inspecting your actual property layout, footfall and operating hours.',
+  'Defined site contacts, incident registers and review rhythms ensure committees and facility heads stay informed without chasing updates.',
+  'Shift handover books, area-wise checklists, attendance tracking and planned supervisory visits anchor daily execution.',
+  'Scope adjusts cleanly for occupancy changes, seasonal peaks, expansion phases or multi-site rollouts subject to agreed terms.',
+  'Periodic review meetings document observations, assign owners and track corrective actions through closure.',
+];
 
 const DELIVERABLES = [
   'Property overview, operational gaps and expectations documented',
@@ -24,6 +33,7 @@ const DELIVERABLES = [
 
 export function WhyGssPage() {
   const [step, setStep] = useState(0);
+  const [openPillar, setOpenPillar] = useState<number>(0);
 
   return (
     <>
@@ -53,8 +63,10 @@ export function WhyGssPage() {
                 Why Partner With GSS
               </span>
               <h1 className="mt-5 font-display text-4xl font-bold leading-[1.02] text-navy-900 sm:text-5xl lg:text-[4.1rem]">
-                Trust is built
-                <span className="block text-brand-blue">through the details.</span>
+                <RevealText immediate>Trust is built</RevealText>
+                <RevealText immediate delay={0.1} className="text-brand-blue">
+                  through the details.
+                </RevealText>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-500">
                 {COMPANY.commitment}
@@ -107,22 +119,45 @@ export function WhyGssPage() {
           </h2>
 
           <div className="mt-10 divide-y divide-navy-900/12 border-y border-navy-900/12">
-            {WHY_CHOOSE_GSS.map((item) => (
-              <div
-                key={item.number}
-                className="grid items-baseline gap-4 py-7 sm:py-8 md:grid-cols-12"
-              >
-                <span className="font-display text-2xl font-bold text-gold-600 md:col-span-2">
-                  {item.number}
-                </span>
-                <h3 className="font-display text-xl font-bold text-navy-900 sm:text-2xl md:col-span-4">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-ink-500 sm:text-base md:col-span-6">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+            {WHY_CHOOSE_GSS.map((item, idx) => {
+              const expanded = openPillar === idx;
+              return (
+                <div key={item.number} className="py-5 sm:py-6">
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    onClick={() => setOpenPillar(expanded ? -1 : idx)}
+                    className="grid w-full items-center gap-3 text-left md:grid-cols-12"
+                  >
+                    <span className="font-display text-2xl font-bold text-gold-600 md:col-span-2">
+                      {item.number}
+                    </span>
+                    <h3 className="font-display text-xl font-bold text-navy-900 sm:text-2xl md:col-span-4">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-ink-500 sm:text-base md:col-span-5">
+                      {item.description}
+                    </p>
+                    <span className="hidden justify-end md:col-span-1 md:flex">
+                      <ChevronDown
+                        className={`h-5 w-5 text-brand-blue transition-transform ${
+                          expanded ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </button>
+                  {expanded && (
+                    <div className="mt-4 grid md:grid-cols-12">
+                      <div className="rounded-xl border border-brand-blue/25 bg-brand-blue-soft px-5 py-3.5 text-sm font-medium text-navy-900 md:col-span-10 md:col-start-3">
+                        <strong className="text-brand-blue">How this works on site:</strong>{' '}
+                        {PILLAR_DETAILS[idx]}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

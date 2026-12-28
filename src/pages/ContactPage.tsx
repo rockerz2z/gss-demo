@@ -13,6 +13,7 @@ import {
 import { COMPANY, FAQS } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
 import { ContactForm } from '../components/sections/ContactForm';
+import { RevealText } from '../components/ui/MotionPrimitives';
 
 export function ContactPage() {
   const [searchParams] = useSearchParams();
@@ -49,11 +50,12 @@ export function ContactPage() {
                   Start a Conversation
                 </p>
                 <h1 className="mt-3 font-display text-3xl font-bold leading-[1.08] text-white sm:text-4xl">
-                  Request a site walkthrough in Bengaluru.
+                  <RevealText immediate>Request a site walkthrough in Bengaluru.</RevealText>
                 </h1>
                 <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                  Share your property type, location and shift requirements. Our team prepares a
-                  customised scope and commercial proposal after reviewing your site.
+                  Share your property type, required services, and any Indian district, locality or
+                  6-digit PIN code. Our team prepares a customised scope and commercial proposal
+                  after reviewing your site.
                 </p>
 
                 <div className="mt-7 space-y-3.5 text-sm">

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowUp, ChevronRight, Mail, Phone, ShieldCheck } from 'lucide-react';
 import { COMPANY } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
 
@@ -224,9 +224,19 @@ export function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
               </section>
             ))}
 
-            <div className="rounded-xl border border-brand-blue/25 bg-brand-blue-soft p-5 text-xs leading-relaxed text-navy-900 sm:text-sm">
-              <strong>Last updated:</strong> December 2026 &bull; Official entity:{' '}
-              <strong>{COMPANY.name}</strong>, K R Puram, Bengaluru, Karnataka – 560036.
+            <div className="flex flex-col items-start justify-between gap-4 rounded-xl border border-brand-blue/25 bg-brand-blue-soft p-5 text-xs leading-relaxed text-navy-900 sm:flex-row sm:items-center sm:text-sm">
+              <p>
+                <strong>Last updated:</strong> December 2026 &bull; Official entity:{' '}
+                <strong>{COMPANY.name}</strong>, K R Puram, Bengaluru, Karnataka – 560036.
+              </p>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full bg-navy-900 px-4 py-1.5 text-xs font-bold text-gold-400 hover:bg-brand-blue hover:text-white"
+              >
+                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Back to top</span>
+              </button>
             </div>
           </article>
         </div>

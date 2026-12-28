@@ -15,6 +15,7 @@ import {
 } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
 import { CTASection } from '../components/sections/CTASection';
+import { RevealText, SectionReveal } from '../components/ui/MotionPrimitives';
 
 const DOCUMENTATION_CHECKLIST = [
   { code: 'DOC-01', item: 'Site mobilisation checklist & signed scope of work' },
@@ -55,8 +56,10 @@ export function QualityCompliancePage() {
                 <span>GSS Standards Dossier</span>
               </div>
               <h1 className="mt-4 font-display text-4xl font-bold leading-[1.05] text-navy-900 sm:text-5xl">
-                Responsible operations.
-                <span className="block text-brand-blue">Verified before deployment.</span>
+                <RevealText immediate>Responsible operations.</RevealText>
+                <RevealText immediate delay={0.1} className="text-brand-blue">
+                  Verified before deployment.
+                </RevealText>
               </h1>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-500">
                 Every assignment is governed by applicable laws, site-specific safety protocols,
@@ -195,7 +198,8 @@ export function QualityCompliancePage() {
           </div>
 
           {/* § 04 Continuous Improvement Cycle */}
-          <div id="cycle" className="scroll-mt-28 rounded-3xl bg-[#041226] p-7 text-white sm:p-10">
+          <div id="cycle" className="scroll-mt-28">
+            <SectionReveal className="rounded-3xl bg-[#041226] p-7 text-white sm:p-10">
             <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 md:flex-row md:items-end">
               <div>
                 <p className="font-mono text-xs font-bold text-gold-400">SECTION 04</p>
@@ -219,6 +223,7 @@ export function QualityCompliancePage() {
                 </div>
               ))}
             </div>
+            </SectionReveal>
           </div>
         </div>
       </section>

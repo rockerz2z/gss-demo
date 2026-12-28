@@ -298,7 +298,7 @@ export function ContactForm({
                 setForm({ ...form, siteLocation: val });
                 if (errors.siteLocation) setErrors({ ...errors, siteLocation: undefined });
               }}
-              placeholder="Type area or city (All India)..."
+              placeholder="Type district, area or 6-digit PIN..."
               variant="form"
             />
             {errors.siteLocation && (

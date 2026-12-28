@@ -1,9 +1,18 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronRight, ShieldAlert } from 'lucide-react';
 import { SERVICES } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
 import { CTASection } from '../components/sections/CTASection';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
+import { RevealText } from '../components/ui/MotionPrimitives';
+
+const SERVICE_GROUPS = [
+  { key: 'all', label: 'All Services (6)' },
+  { key: 'security', label: 'Security & Response', ids: ['security', 'qrt'] },
+  { key: 'facility', label: 'Community & Housekeeping', ids: ['apartment', 'facility'] },
+  { key: 'technical', label: 'Technical & Amenities', ids: ['technical', 'amenities'] },
+];
 
 const SERVICE_CONTACT_LABEL: Record<string, string> = {
   security: 'Security Services',
@@ -54,6 +63,12 @@ const COORDINATION_MATRIX = [
 ];
 
 export function ServicesOverviewPage() {
+  const [groupKey, setGroupKey] = useState('all');
+  const activeGroup = SERVICE_GROUPS.find((g) => g.key === groupKey);
+  const visibleServices = activeGroup?.ids
+    ? SERVICES.filter((s) => activeGroup.ids?.includes(s.id))
+    : SERVICES;
+
   return (
     <>
       <SeoHead
@@ -82,7 +97,7 @@ export function ServicesOverviewPage() {
                 6 Service Verticals &bull; One Coordinated Partner
               </p>
               <h1 className="mt-3 font-display text-4xl font-bold leading-[1.04] text-white sm:text-5xl lg:text-[3.75rem]">
-                Every service line under one roof.
+                <RevealText immediate>Every service line under one roof.</RevealText>
               </h1>
             </div>
             <div className="lg:col-span-5">
@@ -128,7 +143,7 @@ export function ServicesOverviewPage() {
       {/* ASYMMETRICAL BENTO SERVICE SHOWCASE */}
       <section className="bg-surface-bg py-16 lg:py-24">
         <div className="site-container">
-          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-blue">
                 Detailed Capabilities
@@ -146,15 +161,33 @@ export function ServicesOverviewPage() {
             </Link>
           </div>
 
+          <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter service category">
+            {SERVICE_GROUPS.map((g) => (
+              <button
+                key={g.key}
+                type="button"
+                role="tab"
+                aria-selected={groupKey === g.key}
+                onClick={() => setGroupKey(g.key)}
+                className={`min-h-[42px] rounded-full border px-4 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+                  groupKey === g.key
+                    ? 'border-navy-900 bg-navy-900 text-gold-400'
+                    : 'border-navy-900/15 bg-white text-ink-700 hover:border-brand-blue'
+                }`}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
+
           <div className="grid gap-6 lg:grid-cols-12">
-            {SERVICES.map((service, idx) => {
-              // Varied bento widths: 7+5, 5+7, 7+5
-              const isWide = idx === 0 || idx === 3 || idx === 4;
+            {visibleServices.map((service, idx) => {
+              const isWide = visibleServices.length === 6 ? (idx === 0 || idx === 3 || idx === 4) : true;
               return (
                 <article
                   key={service.id}
                   className={`flex flex-col overflow-hidden rounded-3xl border border-navy-900/10 bg-white shadow-sm transition-all hover:shadow-md ${
-                    isWide ? 'lg:col-span-7' : 'lg:col-span-5'
+                    visibleServices.length === 6 ? (isWide ? 'lg:col-span-7' : 'lg:col-span-5') : 'lg:col-span-6'
                   }`}
                 >
                   <div className="relative aspect-[16/9] overflow-hidden bg-navy-900">

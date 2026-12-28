@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronRight } from 'lucide-react';
 import { INDUSTRIES } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
 import { CTASection } from '../components/sections/CTASection';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
 import { PrimaryButton } from '../components/ui/Buttons';
+import { ARCHITECTURAL_EASE, RevealText } from '../components/ui/MotionPrimitives';
 
 const CATEGORY_MAP: Record<string, string> = {
   apartments: 'Residential',
@@ -84,7 +86,7 @@ export function IndustriesPage() {
                 8 Environments &bull; Custom Site Plans
               </p>
               <h1 className="mt-3 font-display text-4xl font-bold leading-[1.05] text-white sm:text-5xl lg:text-[3.75rem]">
-                Every environment runs by different rules.
+                <RevealText immediate>Every environment runs by different rules.</RevealText>
               </h1>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -135,56 +137,65 @@ export function IndustriesPage() {
       {/* LIVE SECTOR SPOTLIGHT PANEL */}
       <section className="border-b border-navy-900/10 bg-white py-14 lg:py-20">
         <div className="site-container">
-          <div className="grid items-center gap-8 overflow-hidden rounded-3xl border border-navy-900/10 bg-surface-bg p-5 sm:p-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl bg-navy-900">
-                <img
-                  src={spotlight.image}
-                  alt={spotlight.imageAlt}
-                  width={1152}
-                  height={864}
-                  className="aspect-[16/10] w-full object-cover"
-                />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={spotlight.id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
+              className="grid items-center gap-8 overflow-hidden rounded-3xl border border-navy-900/10 bg-surface-bg p-5 sm:p-8 lg:grid-cols-12"
+            >
+              <div className="lg:col-span-6">
+                <div className="overflow-hidden rounded-2xl bg-navy-900">
+                  <img
+                    src={spotlight.image}
+                    alt={spotlight.imageAlt}
+                    width={1152}
+                    height={864}
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                </div>
               </div>
-            </div>
-            <div className="space-y-4 lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-gold-400">
-                <ServiceIcon name={spotlight.iconName} className="h-3.5 w-3.5" />
-                <span>Featured Sector &bull; {CATEGORY_MAP[spotlight.id]}</span>
-              </span>
-              <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
-                {spotlight.title}
-              </h2>
-              <p className="text-sm leading-relaxed text-ink-500 sm:text-base">
-                {spotlight.summary}
-              </p>
-              <ul className="space-y-2.5 pt-1">
-                {spotlight.supportFocus.map((f) => (
-                  <li
-                    key={f}
-                    className="flex items-center gap-2.5 text-sm font-semibold text-navy-900"
+              <div className="space-y-4 lg:col-span-6">
+                <span className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-gold-400">
+                  <ServiceIcon name={spotlight.iconName} className="h-3.5 w-3.5" />
+                  <span>Featured Sector &bull; {CATEGORY_MAP[spotlight.id]}</span>
+                </span>
+                <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+                  {spotlight.title}
+                </h2>
+                <p className="text-sm leading-relaxed text-ink-500 sm:text-base">
+                  {spotlight.summary}
+                </p>
+                <ul className="space-y-2.5 pt-1">
+                  {spotlight.supportFocus.map((f) => (
+                    <li
+                      key={f}
+                      className="flex items-center gap-2.5 text-sm font-semibold text-navy-900"
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-3 pt-3">
+                  <PrimaryButton
+                    to={`/contact?property=${encodeURIComponent(PROPERTY_TYPE_MAP[spotlight.id] ?? 'Other')}`}
                   >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="flex flex-wrap gap-3 pt-3">
-                <PrimaryButton
-                  to={`/contact?property=${encodeURIComponent(PROPERTY_TYPE_MAP[spotlight.id] ?? 'Other')}`}
-                >
-                  Request Sector Proposal
-                </PrimaryButton>
-                <Link
-                  to="/services"
-                  className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-navy-900/20 bg-white px-5 py-2.5 text-sm font-bold text-navy-900 hover:bg-brand-blue-soft"
-                >
-                  <span>All Services</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                    Request Sector Proposal
+                  </PrimaryButton>
+                  <Link
+                    to="/services"
+                    className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-navy-900/20 bg-white px-5 py-2.5 text-sm font-bold text-navy-900 hover:bg-brand-blue-soft"
+                  >
+                    <span>All Services</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 

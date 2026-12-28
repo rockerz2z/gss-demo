@@ -29,7 +29,7 @@ import {
 import { COMPANY, QRT_STEPS, type ServiceItem } from '../../data/gssData';
 import { PrimaryButton } from '../ui/Buttons';
 import { QRTProtocolOrb } from '../home/QRTProtocolOrb';
-import { ARCHITECTURAL_EASE } from '../ui/MotionPrimitives';
+import { ARCHITECTURAL_EASE, RevealText } from '../ui/MotionPrimitives';
 
 function BreadcrumbBar({
   label,
@@ -138,8 +138,10 @@ export function SecurityServiceView({ service }: { service: ServiceItem }) {
               01 &bull; Security Operations
             </p>
             <h1 className="mt-4 font-display text-4xl font-bold leading-[1.03] text-white sm:text-5xl lg:text-[4rem]">
-              Visible presence.
-              <span className="block text-gold-400">Vigilant protection.</span>
+              <RevealText immediate>Visible presence.</RevealText>
+              <RevealText immediate delay={0.1} className="text-gold-400">
+                Vigilant protection.
+              </RevealText>
             </h1>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
               {service.description}
@@ -297,8 +299,10 @@ export function HousekeepingServiceView({ service }: { service: ServiceItem }) {
               02 &bull; Facility Hygiene
             </span>
             <h1 className="mt-4 font-display text-4xl font-bold leading-[1.03] text-navy-900 sm:text-5xl lg:text-[3.75rem]">
-              Cleaner spaces.
-              <span className="block text-brand-blue">Better daily experiences.</span>
+              <RevealText immediate>Cleaner spaces.</RevealText>
+              <RevealText immediate delay={0.1} className="text-brand-blue">
+                Better daily experiences.
+              </RevealText>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-700 sm:text-base">
               {service.description}
@@ -458,7 +462,7 @@ export function ApartmentServiceView({ service }: { service: ServiceItem }) {
               03 &bull; For RWAs, Associations &amp; Developers
             </p>
             <h1 className="mt-3 font-display text-3xl font-bold leading-tight text-white sm:text-5xl">
-              One community. One coordinated partner.
+              <RevealText immediate>One community. One coordinated partner.</RevealText>
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
               {service.description}
@@ -601,7 +605,7 @@ export function TechnicalServiceView({ service }: { service: ServiceItem }) {
               04 &bull; Building Systems Engineering
             </p>
             <h1 className="mt-4 font-display text-4xl font-bold leading-[1.04] text-white sm:text-5xl">
-              Keeping critical utilities running smoothly.
+              <RevealText immediate>Keeping critical utilities running smoothly.</RevealText>
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
               {service.description}
@@ -708,8 +712,10 @@ export function QrtServiceView({ service }: { service: ServiceItem }) {
               05 &bull; Incident Coordination Layer
             </p>
             <h1 className="mt-4 font-display text-4xl font-bold leading-[1.03] text-white sm:text-5xl lg:text-[3.75rem]">
-              Responsive support
-              <span className="block text-gold-400">when every moment counts.</span>
+              <RevealText immediate>Responsive support</RevealText>
+              <RevealText immediate delay={0.1} className="text-gold-400">
+                when every moment counts.
+              </RevealText>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-200 sm:text-base">
               {service.description}
@@ -855,7 +861,7 @@ export function AmenitiesServiceView({ service }: { service: ServiceItem }) {
               06 &bull; Property Care &amp; Shared Spaces
             </p>
             <h1 className="mt-4 font-display text-4xl font-bold leading-[1.03] text-navy-900 sm:text-5xl lg:text-[3.75rem]">
-              Every detail outside your lobby matters.
+              <RevealText immediate>Every detail outside your lobby matters.</RevealText>
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-500">
               {service.description}
