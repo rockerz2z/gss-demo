@@ -2,7 +2,6 @@ import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronRight,
   Clock,
   Globe,
   HelpCircle,
@@ -12,6 +11,8 @@ import {
 } from 'lucide-react';
 import { COMPANY, FAQS } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
+import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { PageNavigator } from '../components/ui/PageNavigator';
 import { ContactForm } from '../components/sections/ContactForm';
 import { RevealText } from '../components/ui/MotionPrimitives';
 
@@ -31,16 +32,7 @@ export function ContactPage() {
       {/* UNIQUE SPLIT STUDIO LAYOUT — Contact Form ABOVE the fold immediately! */}
       <section className="bg-surface-bg pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-24">
         <div className="site-container">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-1.5 text-xs font-medium text-ink-500"
-          >
-            <Link to="/" className="hover:text-navy-900">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
-            <span className="font-bold text-brand-blue">Contact Us</span>
-          </nav>
+          <Breadcrumbs items={[{ label: 'Contact Us' }]} tone="light" currentPath="/contact" />
 
           <div className="grid items-stretch gap-8 lg:grid-cols-12">
             {/* Dark Direct Contact Studio Panel */}
@@ -175,6 +167,12 @@ export function ContactPage() {
           </div>
         </div>
       </section>
+
+      <PageNavigator
+        prev={{ label: 'Quality & Compliance', to: '/quality-compliance' }}
+        center={{ label: 'All Services', to: '/services' }}
+        next={{ label: 'About GSS', to: '/about' }}
+      />
     </>
   );
 }

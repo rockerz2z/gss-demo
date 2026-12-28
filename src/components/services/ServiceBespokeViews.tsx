@@ -7,7 +7,6 @@ import {
   Building2,
   CalendarClock,
   CheckCircle2,
-  ChevronRight,
   ClipboardCheck,
   Coffee,
   Droplets,
@@ -29,38 +28,24 @@ import {
 import { COMPANY, QRT_STEPS, type ServiceItem } from '../../data/gssData';
 import { PrimaryButton } from '../ui/Buttons';
 import { QRTProtocolOrb } from '../home/QRTProtocolOrb';
+import { Breadcrumbs } from '../ui/Breadcrumbs';
 import { ARCHITECTURAL_EASE, RevealText } from '../ui/MotionPrimitives';
 
 function BreadcrumbBar({
   label,
+  path,
   dark = false,
 }: {
   label: string;
+  path?: string;
   dark?: boolean;
 }) {
   return (
-    <nav
-      aria-label="Breadcrumb"
-      className={`mb-5 flex flex-wrap items-center gap-1.5 text-xs ${
-        dark ? 'text-slate-300' : 'text-ink-500'
-      }`}
-    >
-      <Link to="/" className={dark ? 'hover:text-gold-400' : 'hover:text-navy-900'}>
-        Home
-      </Link>
-      <ChevronRight
-        className={`h-3.5 w-3.5 ${dark ? 'text-white/35' : 'text-ink-400'}`}
-        aria-hidden="true"
-      />
-      <Link to="/services" className={dark ? 'hover:text-gold-400' : 'hover:text-navy-900'}>
-        Services
-      </Link>
-      <ChevronRight
-        className={`h-3.5 w-3.5 ${dark ? 'text-white/35' : 'text-ink-400'}`}
-        aria-hidden="true"
-      />
-      <span className={`font-bold ${dark ? 'text-gold-400' : 'text-brand-blue'}`}>{label}</span>
-    </nav>
+    <Breadcrumbs
+      items={[{ label: 'Services', to: '/services' }, { label }]}
+      tone={dark ? 'dark' : 'light'}
+      currentPath={path}
+    />
   );
 }
 
@@ -132,7 +117,7 @@ export function SecurityServiceView({ service }: { service: ServiceItem }) {
         />
         <div className="site-container relative z-10 grid items-end gap-8 lg:grid-cols-12">
           <div className="pb-14 lg:col-span-7 lg:pb-20">
-            <BreadcrumbBar label={service.shortTitle} dark />
+            <BreadcrumbBar label={service.shortTitle} path={service.path} dark />
             <p className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-gold-500/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-400">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               01 &bull; Security Operations
@@ -293,7 +278,7 @@ export function HousekeepingServiceView({ service }: { service: ServiceItem }) {
       <section className="border-b border-navy-900/10 bg-[#EBF3FA] pt-28 pb-14 sm:pt-32 lg:pt-36">
         <div className="site-container grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <BreadcrumbBar label={service.shortTitle} />
+            <BreadcrumbBar label={service.shortTitle} path={service.path} />
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-blue shadow-sm">
               <Sparkles className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
               02 &bull; Facility Hygiene
@@ -457,7 +442,7 @@ export function ApartmentServiceView({ service }: { service: ServiceItem }) {
         />
         <div className="site-container relative z-10">
           <div className="max-w-2xl rounded-3xl border border-white/15 bg-[#041226]/92 p-7 text-white shadow-2xl sm:p-9">
-            <BreadcrumbBar label={service.shortTitle} dark />
+            <BreadcrumbBar label={service.shortTitle} path={service.path} dark />
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-400">
               03 &bull; For RWAs, Associations &amp; Developers
             </p>
@@ -599,7 +584,7 @@ export function TechnicalServiceView({ service }: { service: ServiceItem }) {
         />
         <div className="site-container relative z-10 grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <BreadcrumbBar label={service.shortTitle} dark />
+            <BreadcrumbBar label={service.shortTitle} path={service.path} dark />
             <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
               <HardHat className="h-4 w-4" aria-hidden="true" />
               04 &bull; Building Systems Engineering
@@ -707,7 +692,7 @@ export function QrtServiceView({ service }: { service: ServiceItem }) {
       <section className="bg-[#041226] pt-28 pb-16 text-white sm:pt-32 lg:pt-36">
         <div className="site-container grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <BreadcrumbBar label={service.shortTitle} dark />
+            <BreadcrumbBar label={service.shortTitle} path={service.path} dark />
             <p className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-white/5 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-400">
               05 &bull; Incident Coordination Layer
             </p>
@@ -856,7 +841,7 @@ export function AmenitiesServiceView({ service }: { service: ServiceItem }) {
       <section className="bg-white pt-28 pb-16 sm:pt-32 lg:pt-36">
         <div className="site-container grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <BreadcrumbBar label={service.shortTitle} />
+            <BreadcrumbBar label={service.shortTitle} path={service.path} />
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-blue">
               06 &bull; Property Care &amp; Shared Spaces
             </p>

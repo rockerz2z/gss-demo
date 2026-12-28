@@ -1,7 +1,5 @@
-import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
-  ChevronRight,
   ClipboardCheck,
   FileCheck2,
   Scale,
@@ -14,6 +12,8 @@ import {
   QUALITY_CYCLE,
 } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
+import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { PageNavigator } from '../components/ui/PageNavigator';
 import { CTASection } from '../components/sections/CTASection';
 import { RevealText, SectionReveal } from '../components/ui/MotionPrimitives';
 
@@ -38,16 +38,11 @@ export function QualityCompliancePage() {
       {/* UNIQUE DOSSIER / AUDIT-DOCUMENT MASTHEAD HERO (Crisp light architectural paper feel) */}
       <section className="border-b-2 border-navy-900 bg-surface-bg pt-28 pb-12 sm:pt-32 lg:pt-36">
         <div className="site-container">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-1.5 text-xs font-medium text-ink-500"
-          >
-            <Link to="/" className="hover:text-navy-900">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
-            <span className="font-bold text-navy-900">Quality &amp; Compliance</span>
-          </nav>
+          <Breadcrumbs
+            items={[{ label: 'Quality & Compliance' }]}
+            tone="light"
+            currentPath="/quality-compliance"
+          />
 
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
@@ -227,6 +222,12 @@ export function QualityCompliancePage() {
           </div>
         </div>
       </section>
+
+      <PageNavigator
+        prev={{ label: 'Why GSS', to: '/why-gss' }}
+        center={{ label: 'Privacy Policy', to: '/privacy-policy' }}
+        next={{ label: 'Contact Us', to: '/contact' }}
+      />
 
       <CTASection />
     </>

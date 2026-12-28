@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle2,
-  ChevronRight,
   Eye,
   HeartHandshake,
   MapPin,
@@ -12,6 +11,8 @@ import {
 } from 'lucide-react';
 import { COMPANY, CORE_VALUES, PEOPLE_FRAMEWORK, QUALITY_CYCLE } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
+import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { PageNavigator } from '../components/ui/PageNavigator';
 import { CTASection } from '../components/sections/CTASection';
 import { PrimaryButton } from '../components/ui/Buttons';
 import { ImageMaskReveal, RevealText, SectionReveal } from '../components/ui/MotionPrimitives';
@@ -39,16 +40,7 @@ export function AboutPage() {
       {/* UNIQUE EDITORIAL LIGHT HERO (Magazine Masthead — completely distinct from dark banners) */}
       <section className="border-b border-navy-900/10 bg-white pt-28 pb-12 sm:pt-32 lg:pt-36 lg:pb-16">
         <div className="site-container">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-1.5 text-xs font-medium text-ink-500"
-          >
-            <Link to="/" className="hover:text-navy-900">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
-            <span className="font-bold text-brand-blue">About Us</span>
-          </nav>
+          <Breadcrumbs items={[{ label: 'About Us' }]} tone="light" currentPath="/about" />
 
           <div className="grid items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
@@ -297,6 +289,12 @@ export function AboutPage() {
           <PrimaryButton to="/contact">Arrange a Site Visit</PrimaryButton>
         </div>
       </section>
+
+      <PageNavigator
+        prev={{ label: 'Home', to: '/', caption: 'Back to Start' }}
+        center={{ label: 'All Services', to: '/services' }}
+        next={{ label: 'All Services', to: '/services' }}
+      />
 
       <CTASection />
     </>

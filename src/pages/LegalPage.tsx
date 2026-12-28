@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowUp, ChevronRight, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowUp, Mail, Phone, ShieldCheck } from 'lucide-react';
 import { COMPANY } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
+import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { PageNavigator } from '../components/ui/PageNavigator';
 
 const PRIVACY_SECTIONS = [
   {
@@ -117,16 +119,11 @@ export function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
       {/* UNIQUE MINIMAL WHITE LEGAL MASTHEAD WITH DOCUMENT SWITCHER TABS */}
       <section className="border-b border-navy-900/15 bg-white pt-28 pb-10 sm:pt-32 lg:pt-36">
         <div className="site-container">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-5 flex items-center gap-1.5 text-xs font-medium text-ink-500"
-          >
-            <Link to="/" className="hover:text-navy-900">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
-            <span className="font-bold text-navy-900">{title}</span>
-          </nav>
+          <Breadcrumbs
+            items={[{ label: 'Legal' }, { label: title }]}
+            tone="light"
+            currentPath={path}
+          />
 
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -241,6 +238,16 @@ export function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
           </article>
         </div>
       </section>
+
+      <PageNavigator
+        prev={{ label: 'Quality & Compliance', to: '/quality-compliance' }}
+        center={{ label: 'Contact Us', to: '/contact' }}
+        next={{
+          label: isPrivacy ? 'Terms & Conditions' : 'Privacy Policy',
+          to: isPrivacy ? '/terms-and-conditions' : '/privacy-policy',
+          caption: 'Related Document',
+        }}
+      />
     </>
   );
 }

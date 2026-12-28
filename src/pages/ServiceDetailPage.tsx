@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SERVICES, type ServiceItem } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
+import { PageNavigator } from '../components/ui/PageNavigator';
 import { CTASection } from '../components/sections/CTASection';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
 import {
@@ -14,6 +15,9 @@ import {
 } from '../components/services/ServiceBespokeViews';
 
 export function ServiceDetailPage({ service }: { service: ServiceItem }) {
+  const currentIdx = SERVICES.findIndex((s) => s.id === service.id);
+  const prevService = SERVICES[(currentIdx - 1 + SERVICES.length) % SERVICES.length];
+  const nextService = SERVICES[(currentIdx + 1) % SERVICES.length];
   const otherServices = SERVICES.filter((s) => s.id !== service.id);
 
   const serviceSchema = {
@@ -65,8 +69,8 @@ export function ServiceDetailPage({ service }: { service: ServiceItem }) {
 
       {renderBespokeView()}
 
-      {/* Explore Other Services Strip */}
-      <section className="border-t border-navy-900/10 bg-white py-16">
+      {/* Quick 6-Service Switcher Bar */}
+      <section className="border-t border-navy-900/10 bg-white py-14">
         <div className="site-container">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
@@ -104,6 +108,20 @@ export function ServiceDetailPage({ service }: { service: ServiceItem }) {
           </div>
         </div>
       </section>
+
+      <PageNavigator
+        prev={{
+          label: prevService.shortTitle,
+          to: prevService.path,
+          caption: `Service ${prevService.number}`,
+        }}
+        center={{ label: 'All 6 Services', to: '/services' }}
+        next={{
+          label: nextService.shortTitle,
+          to: nextService.path,
+          caption: `Service ${nextService.number}`,
+        }}
+      />
 
       <CTASection />
     </>

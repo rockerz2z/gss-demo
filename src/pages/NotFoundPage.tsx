@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Phone, ShieldCheck } from 'lucide-react';
 import { SeoHead } from '../components/ui/SeoHead';
+import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { RevealText } from '../components/ui/MotionPrimitives';
 
 const QUICK_DESTINATIONS = [
@@ -33,6 +34,7 @@ export function NotFoundPage() {
         />
         <div className="site-container relative z-10 grid items-end gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-5 pb-12 lg:col-span-7 lg:pb-20">
+            <Breadcrumbs items={[{ label: '404 Not Found' }]} tone="dark" currentPath="/404" />
             <span className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-white/5 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-gold-400">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               Error 404 &bull; Outside Perimeter

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, ChevronDown, ChevronRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronDown } from 'lucide-react';
 import {
   COMPANY,
   WHY_CHOOSE_GSS,
@@ -10,6 +10,8 @@ import {
   WORKING_PROCESS,
 } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
+import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { PageNavigator } from '../components/ui/PageNavigator';
 import { CTASection } from '../components/sections/CTASection';
 import { PrimaryButton } from '../components/ui/Buttons';
 import { ARCHITECTURAL_EASE, RevealText } from '../components/ui/MotionPrimitives';
@@ -46,16 +48,7 @@ export function WhyGssPage() {
       {/* UNIQUE OVERSIZED TYPOGRAPHY WHITE HERO */}
       <section className="border-b border-navy-900/10 bg-white pt-28 pb-14 sm:pt-32 lg:pt-36 lg:pb-20">
         <div className="site-container">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-1.5 text-xs font-medium text-ink-500"
-          >
-            <Link to="/" className="hover:text-navy-900">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
-            <span className="font-bold text-brand-blue">Why GSS</span>
-          </nav>
+          <Breadcrumbs items={[{ label: 'Why GSS' }]} tone="light" currentPath="/why-gss" />
 
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -275,6 +268,12 @@ export function WhyGssPage() {
           </div>
         </div>
       </section>
+
+      <PageNavigator
+        prev={{ label: 'Industries', to: '/industries' }}
+        center={{ label: 'All Services', to: '/services' }}
+        next={{ label: 'Quality & Compliance', to: '/quality-compliance' }}
+      />
 
       <CTASection />
     </>

@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { INDUSTRIES } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
+import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { PageNavigator } from '../components/ui/PageNavigator';
 import { CTASection } from '../components/sections/CTASection';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
 import { PrimaryButton } from '../components/ui/Buttons';
@@ -69,16 +71,7 @@ export function IndustriesPage() {
       {/* UNIQUE 4-PANEL SECTOR MOSAIC HERO */}
       <section className="bg-[#041226] pt-28 pb-14 text-white sm:pt-32 lg:pt-36">
         <div className="site-container">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-5 flex items-center gap-1.5 text-xs text-slate-300"
-          >
-            <Link to="/" className="hover:text-gold-400">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5 text-white/35" aria-hidden="true" />
-            <span className="font-semibold text-gold-400">Industries</span>
-          </nav>
+          <Breadcrumbs items={[{ label: 'Industries' }]} tone="dark" currentPath="/industries" />
 
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
@@ -298,6 +291,12 @@ export function IndustriesPage() {
           </div>
         </div>
       </section>
+
+      <PageNavigator
+        prev={{ label: 'All Services', to: '/services' }}
+        center={{ label: 'Request Quote', to: '/contact' }}
+        next={{ label: 'Why GSS', to: '/why-gss' }}
+      />
 
       <CTASection />
     </>
