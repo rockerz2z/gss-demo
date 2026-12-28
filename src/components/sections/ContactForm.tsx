@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { Mail, Copy, Check, AlertCircle, Send } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Mail, Copy, Check, AlertCircle, ArrowRight } from 'lucide-react';
 import { COMPANY, PROPERTY_TYPES, SERVICE_OPTIONS } from '../../data/gssData';
+import { LocationAutocomplete } from '../home/LocationAutocomplete';
 
 interface FormState {
   fullName: string;
@@ -15,26 +16,41 @@ interface FormState {
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
-const INITIAL_STATE: FormState = {
-  fullName: '',
-  company: '',
-  email: '',
-  phone: '',
-  propertyType: '',
-  services: [],
-  siteLocation: '',
-  message: '',
-};
-
-export function ContactForm({ preselectedService }: { preselectedService?: string }) {
+export function ContactForm({
+  preselectedService,
+  preselectedProperty,
+}: {
+  preselectedService?: string;
+  preselectedProperty?: string;
+}) {
   const [form, setForm] = useState<FormState>({
-    ...INITIAL_STATE,
+    fullName: '',
+    company: '',
+    email: '',
+    phone: '',
+    propertyType: preselectedProperty ?? '',
     services: preselectedService ? [preselectedService] : [],
+    siteLocation: '',
+    message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [preparedMailto, setPreparedMailto] = useState<string | null>(null);
   const [preparedSummary, setPreparedSummary] = useState<string>('');
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (preselectedService) {
+      setForm((prev) => ({
+        ...prev,
+        services: prev.services.includes(preselectedService)
+          ? prev.services
+          : [...prev.services, preselectedService],
+      }));
+    }
+    if (preselectedProperty) {
+      setForm((prev) => ({ ...prev, propertyType: preselectedProperty }));
+    }
+  }, [preselectedService, preselectedProperty]);
 
   const toggleService = (service: string) => {
     setForm((prev) => ({
@@ -56,12 +72,14 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
     }
     if (!form.phone.trim()) {
       next.phone = 'Please enter a contact phone number.';
-    } else if (form.phone.replace(/\D/g, '').length < 8) {
-      next.phone = 'Please enter a valid phone number.';
+    } else if (form.phone.replace(/\D/g, '').length < 10) {
+      next.phone = 'Please enter a valid 10-digit phone number.';
     }
     if (!form.propertyType) next.propertyType = 'Please select a property or industry type.';
     if (form.services.length === 0) next.services = 'Please select at least one required service.';
-    if (!form.siteLocation.trim()) next.siteLocation = 'Please enter the site location or area.';
+    if (!form.siteLocation.trim()) next.siteLocation = 'Please enter or select your site location.';
+    if (form.message.trim().length < 10)
+      next.message = 'Please share a brief overview of your site requirements.';
     return next;
   };
 
@@ -73,10 +91,9 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
 
     const subject = `Site Assessment Enquiry — ${form.propertyType} (${form.siteLocation.trim()})`;
     const bodyLines = [
-      'Dear GSS Team,',
+      'Hello GSS Security and Facility Management Services Team,',
       '',
-      'I would like to request a site assessment and customised service proposal.',
-      '',
+      'Please find my site assessment enquiry details below:',
       `Full Name: ${form.fullName.trim()}`,
       `Company / Organisation: ${form.company.trim() || 'Not specified'}`,
       `Email Address: ${form.email.trim()}`,
@@ -86,52 +103,62 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
       `Site Location: ${form.siteLocation.trim()}`,
       '',
       'Message / Additional Details:',
-      form.message.trim() || 'Please call to discuss our requirements.',
+      form.message.trim(),
     ];
     const summaryText = bodyLines.join('\n');
     const mailtoUrl = `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summaryText)}`;
 
-    setPreparedSummary(summaryText);
+    setPreparedSummary(`To: ${COMPANY.email}\nSubject: ${subject}\n\n${summaryText}`);
     setPreparedMailto(mailtoUrl);
     setCopied(false);
-
-    // Attempt to open the user's configured email client directly
-    window.location.href = mailtoUrl;
   };
 
   const copySummary = async () => {
+    if (!preparedSummary) return;
     try {
-      await navigator.clipboard.writeText(`To: ${COMPANY.email}\n\n${preparedSummary}`);
+      await navigator.clipboard.writeText(preparedSummary);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 3000);
     } catch {
-      setCopied(false);
+      const ta = document.createElement('textarea');
+      ta.value = preparedSummary;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 3000);
+      } finally {
+        document.body.removeChild(ta);
+      }
     }
   };
 
   const inputBase =
-    'mt-1.5 block w-full rounded-xl border bg-white px-4 py-3 text-sm text-navy-900 placeholder:text-ink-400 transition-colors focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/15';
+    'mt-1.5 block w-full rounded-xl border bg-surface-bg px-4 py-3 text-sm text-navy-900 placeholder:text-ink-400 transition-colors focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/15 sm:text-base';
 
   return (
-    <div className="rounded-3xl border border-line-200 bg-white p-6 shadow-[0_16px_50px_rgba(3,34,81,0.06)] sm:p-8 lg:p-10">
+    <div className="h-full rounded-3xl border border-navy-900/10 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
       <div className="mb-7">
         <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
           Request a Site Assessment
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-500">
-          Share your property details and required services. This website currently prepares a
-          structured email enquiry addressed to{' '}
+          Share your property details below. This website formats a structured email enquiry
+          addressed to{' '}
           <a href={COMPANY.emailHref} className="font-semibold text-brand-blue underline underline-offset-2">
             {COMPANY.email}
           </a>{' '}
-          so you can send it directly from your email client without relying on a third-party server.
+          directly in your browser without using a third-party server.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="fullName" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="fullName" className="block text-xs font-bold uppercase tracking-wider text-navy-900">
               Full Name <span className="text-red-600">*</span>
             </label>
             <input
@@ -146,12 +173,11 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
                 if (errors.fullName) setErrors({ ...errors, fullName: undefined });
               }}
               aria-invalid={Boolean(errors.fullName)}
-              aria-describedby={errors.fullName ? 'fullName-error' : undefined}
               placeholder="Your full name"
-              className={`${inputBase} ${errors.fullName ? 'border-red-500' : 'border-line-300'}`}
+              className={`${inputBase} ${errors.fullName ? 'border-red-500' : 'border-slate-300'}`}
             />
             {errors.fullName && (
-              <p id="fullName-error" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
                 <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 {errors.fullName}
               </p>
@@ -159,7 +185,7 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
           </div>
 
           <div>
-            <label htmlFor="company" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="company" className="block text-xs font-bold uppercase tracking-wider text-navy-900">
               Company / Organisation / RWA
             </label>
             <input
@@ -170,14 +196,14 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
               value={form.company}
               onChange={(e) => setForm({ ...form, company: e.target.value })}
               placeholder="Apartment association or company name"
-              className={`${inputBase} border-line-300`}
+              className={`${inputBase} border-slate-300`}
             />
           </div>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="email" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-navy-900">
               Email Address <span className="text-red-600">*</span>
             </label>
             <input
@@ -192,12 +218,11 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
                 if (errors.email) setErrors({ ...errors, email: undefined });
               }}
               aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? 'email-error' : undefined}
               placeholder="name@organisation.com"
-              className={`${inputBase} ${errors.email ? 'border-red-500' : 'border-line-300'}`}
+              className={`${inputBase} ${errors.email ? 'border-red-500' : 'border-slate-300'}`}
             />
             {errors.email && (
-              <p id="email-error" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
                 <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 {errors.email}
               </p>
@@ -205,7 +230,7 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
           </div>
 
           <div>
-            <label htmlFor="phone" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="phone" className="block text-xs font-bold uppercase tracking-wider text-navy-900">
               Phone Number <span className="text-red-600">*</span>
             </label>
             <input
@@ -220,12 +245,11 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
                 if (errors.phone) setErrors({ ...errors, phone: undefined });
               }}
               aria-invalid={Boolean(errors.phone)}
-              aria-describedby={errors.phone ? 'phone-error' : undefined}
               placeholder="+91 98XXXXXXXX"
-              className={`${inputBase} ${errors.phone ? 'border-red-500' : 'border-line-300'}`}
+              className={`${inputBase} ${errors.phone ? 'border-red-500' : 'border-slate-300'}`}
             />
             {errors.phone && (
-              <p id="phone-error" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
                 <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 {errors.phone}
               </p>
@@ -235,7 +259,7 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="propertyType" className="block text-sm font-semibold text-navy-900">
+            <label htmlFor="propertyType" className="block text-xs font-bold uppercase tracking-wider text-navy-900">
               Property / Industry Type <span className="text-red-600">*</span>
             </label>
             <select
@@ -248,8 +272,7 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
                 if (errors.propertyType) setErrors({ ...errors, propertyType: undefined });
               }}
               aria-invalid={Boolean(errors.propertyType)}
-              aria-describedby={errors.propertyType ? 'propertyType-error' : undefined}
-              className={`${inputBase} ${errors.propertyType ? 'border-red-500' : 'border-line-300'}`}
+              className={`${inputBase} ${errors.propertyType ? 'border-red-500' : 'border-slate-300'}`}
             >
               <option value="">Select property type</option>
               {PROPERTY_TYPES.map((type) => (
@@ -259,7 +282,7 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
               ))}
             </select>
             {errors.propertyType && (
-              <p id="propertyType-error" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
                 <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 {errors.propertyType}
               </p>
@@ -267,26 +290,19 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
           </div>
 
           <div>
-            <label htmlFor="siteLocation" className="block text-sm font-semibold text-navy-900">
-              Site Location <span className="text-red-600">*</span>
-            </label>
-            <input
+            <LocationAutocomplete
               id="siteLocation"
-              name="siteLocation"
-              type="text"
-              required
+              label="Site Location *"
               value={form.siteLocation}
-              onChange={(e) => {
-                setForm({ ...form, siteLocation: e.target.value });
+              onChange={(val) => {
+                setForm({ ...form, siteLocation: val });
                 if (errors.siteLocation) setErrors({ ...errors, siteLocation: undefined });
               }}
-              aria-invalid={Boolean(errors.siteLocation)}
-              aria-describedby={errors.siteLocation ? 'siteLocation-error' : undefined}
-              placeholder="e.g., K R Puram, Whitefield, Bengaluru"
-              className={`${inputBase} ${errors.siteLocation ? 'border-red-500' : 'border-line-300'}`}
+              placeholder="Type area or city (All India)..."
+              variant="form"
             />
             {errors.siteLocation && (
-              <p id="siteLocation-error" className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
                 <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 {errors.siteLocation}
               </p>
@@ -294,9 +310,8 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
           </div>
         </div>
 
-        {/* Multi-select services */}
         <fieldset>
-          <legend className="block text-sm font-semibold text-navy-900">
+          <legend className="block text-xs font-bold uppercase tracking-wider text-navy-900">
             Required Services <span className="text-red-600">*</span>
           </legend>
           <p className="mt-1 text-xs text-ink-500">Select all services you would like us to assess.</p>
@@ -309,14 +324,14 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
                   className={`flex min-h-[46px] cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm transition-colors ${
                     checked
                       ? 'border-navy-900 bg-brand-blue-soft font-semibold text-navy-900'
-                      : 'border-line-200 bg-surface-bg text-ink-700 hover:border-line-300'
+                      : 'border-slate-200 bg-surface-bg text-ink-700 hover:border-brand-blue'
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleService(service)}
-                    className="h-4 w-4 rounded border-line-300 text-navy-900 accent-navy-900"
+                    className="h-4.5 w-4.5 accent-navy-900"
                   />
                   <span>{service}</span>
                 </label>
@@ -332,71 +347,81 @@ export function ContactForm({ preselectedService }: { preselectedService?: strin
         </fieldset>
 
         <div>
-          <label htmlFor="message" className="block text-sm font-semibold text-navy-900">
-            Message / Site Details
+          <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-navy-900">
+            Message / Site Details <span className="text-red-600">*</span>
           </label>
           <textarea
             id="message"
             name="message"
             rows={4}
+            required
             value={form.message}
-            onChange={(e) => setForm({ ...form, message: e.target.value })}
+            onChange={(e) => {
+              setForm({ ...form, message: e.target.value });
+              if (errors.message) setErrors({ ...errors, message: undefined });
+            }}
             placeholder="Share approximate staffing needs, shift preferences, number of gates/towers, or preferred visit time."
-            className={`${inputBase} resize-y border-line-300`}
+            className={`${inputBase} resize-y ${errors.message ? 'border-red-500' : 'border-slate-300'}`}
           />
+          {errors.message && (
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
+              <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              {errors.message}
+            </p>
+          )}
         </div>
 
-        <button
-          type="submit"
-          className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-navy-950 transition-all duration-200 hover:bg-gold-400 active:scale-[0.99] sm:w-auto"
-        >
-          <Send className="h-4 w-4" aria-hidden="true" />
-          <span>Prepare Email Enquiry</span>
-        </button>
+        <div className="flex flex-col justify-between gap-3 pt-1 sm:flex-row sm:items-center">
+          <button
+            type="submit"
+            className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-7 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-brand-blue sm:w-auto sm:text-base"
+          >
+            <span>Prepare Enquiry for GSS</span>
+            <ArrowRight className="h-4 w-4 text-gold-400" aria-hidden="true" />
+          </button>
+          <span className="text-xs text-ink-500 sm:text-sm">
+            Recipient: <strong>{COMPANY.email}</strong>
+          </span>
+        </div>
       </form>
 
-      {/* Transparent email-fallback handoff panel (never pretends to submit to a server) */}
       {preparedMailto && (
         <div
           role="status"
-          className="mt-7 rounded-2xl border border-brand-blue/25 bg-brand-blue-soft p-5 text-navy-900"
+          aria-live="polite"
+          className="mt-7 rounded-2xl border-2 border-brand-blue bg-brand-blue-soft p-5 text-navy-900"
         >
           <p className="flex items-center gap-2 text-sm font-bold text-navy-900">
             <Mail className="h-4 w-4 text-brand-blue" aria-hidden="true" />
-            Enquiry Draft Ready in Your Email Client
+            Enquiry Draft Ready to Send
           </p>
-          <p className="mt-2 text-xs leading-relaxed text-ink-700">
+          <p className="mt-2 text-xs leading-relaxed text-ink-700 sm:text-sm">
             Because this website does not use a server-side form backend, your enquiry has{' '}
-            <strong>not</strong> been submitted automatically. Please send the prepared email
-            from your email app—or copy the formatted details below and send them to{' '}
-            <span className="font-semibold">{COMPANY.email}</span> or call{' '}
-            <a href={COMPANY.phoneHref} className="font-semibold underline">
-              {COMPANY.phoneDisplay}
-            </a>
-            .
+            <strong>not</strong> been auto-submitted. Click below to open your email client or
+            copy the details directly to <strong>{COMPANY.email}</strong>.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <a
               href={preparedMailto}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-navy-900 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-navy-800"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy-900 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-brand-blue"
             >
-              <Mail className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
-              Open Email App Again
+              <Mail className="h-4 w-4 text-gold-400" aria-hidden="true" />
+              Open Pre-Filled Email
             </a>
             <button
               type="button"
               onClick={copySummary}
-              className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-navy-900/20 bg-white px-4 py-2 text-xs font-bold text-navy-900 transition-colors hover:border-navy-900"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-navy-900/20 bg-white px-4 py-2 text-sm font-bold text-navy-900 transition-colors hover:border-navy-900"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                  <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                   Copied Details
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  Copy Enquiry Details
+                  <Copy className="h-4 w-4" aria-hidden="true" />
+                  Copy Enquiry Text
                 </>
               )}
             </button>

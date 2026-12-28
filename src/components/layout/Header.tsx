@@ -4,16 +4,26 @@ import { ChevronDown, Menu, X, Phone, ArrowRight } from 'lucide-react';
 import { COMPANY, SERVICES } from '../../data/gssData';
 import { ServiceIcon } from '../ui/ServiceIcon';
 
+const NAV_ITEMS = [
+  { label: 'Home', to: '/' },
+  { label: 'About Us', to: '/about' },
+  { label: 'Services', to: '/services', hasDropdown: true },
+  { label: 'Industries', to: '/industries' },
+  { label: 'Compliance', to: '/quality-compliance' },
+  { label: 'Contact', to: '/contact' },
+];
+
 export function Header() {
   const { pathname } = useLocation();
-  const isHome = pathname === '/' || pathname === '/index.html';
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMegaOpen(false);
     setMobileOpen(false);
+    setMobileServicesOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -43,7 +53,8 @@ export function Header() {
     };
   }, [mobileOpen]);
 
-  const sectionHref = (hash: string) => (isHome ? hash : `/${hash}`);
+  const isActive = (to: string) =>
+    to === '/' ? pathname === '/' || pathname === '/index.html' : pathname.startsWith(to);
 
   return (
     <>
@@ -71,85 +82,102 @@ export function Header() {
             />
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation — Direct Route Links */}
           <nav aria-label="Main Navigation" className="hidden items-center gap-1 lg:flex">
-            <a
-              href={sectionHref('#home')}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/5 hover:text-gold-400"
-            >
-              Home
-            </a>
-            <a
-              href={sectionHref('#why-gss')}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/5 hover:text-gold-400"
-            >
-              About Us
-            </a>
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(item.to);
+              if (item.hasDropdown) {
+                return (
+                  <div
+                    key={item.label}
+                    ref={megaRef}
+                    className="relative"
+                    onMouseEnter={() => setMegaOpen(true)}
+                    onMouseLeave={() => setMegaOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={megaOpen}
+                      aria-haspopup="true"
+                      onClick={() => setMegaOpen((prev) => !prev)}
+                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/5 ${
+                        active || megaOpen ? 'text-gold-400' : 'text-slate-200 hover:text-gold-400'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${megaOpen ? 'rotate-180' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </button>
 
-            {/* Services Dropdown (click, hover & keyboard accessible) */}
-            <div
-              ref={megaRef}
-              className="relative"
-              onMouseEnter={() => setMegaOpen(true)}
-              onMouseLeave={() => setMegaOpen(false)}
-            >
-              <button
-                type="button"
-                aria-expanded={megaOpen}
-                aria-haspopup="true"
-                onClick={() => setMegaOpen((prev) => !prev)}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/5 hover:text-gold-400"
-              >
-                <span>Services</span>
-                <ChevronDown
-                  className={`h-4 w-4 transition-transform ${megaOpen ? 'rotate-180' : ''}`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              {megaOpen && (
-                <div className="absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-3">
-                  <div className="grid grid-cols-2 gap-2 rounded-2xl border border-navy-900/10 bg-white p-4 shadow-2xl">
-                    {SERVICES.map((srv) => (
-                      <Link
-                        key={srv.id}
-                        to={srv.path}
-                        className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-brand-blue-soft"
-                      >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-blue-soft text-navy-900">
-                          <ServiceIcon name={srv.iconName} className="h-5 w-5" />
-                        </span>
-                        <span>
-                          <span className="block font-display text-sm font-bold text-navy-900">
-                            {srv.shortTitle}
-                          </span>
-                          <span className="block text-xs text-ink-500">{srv.tagline}</span>
-                        </span>
-                      </Link>
-                    ))}
+                    {megaOpen && (
+                      <div className="absolute left-1/2 top-full w-[660px] -translate-x-1/2 pt-3">
+                        <div className="rounded-2xl border border-navy-900/10 bg-white p-4 shadow-2xl">
+                          <div className="mb-3 flex items-center justify-between border-b border-slate-100 px-2 pb-2.5">
+                            <span className="text-xs font-bold uppercase tracking-wider text-brand-blue">
+                              GSS Integrated Services
+                            </span>
+                            <Link
+                              to="/services"
+                              className="inline-flex items-center gap-1 text-xs font-bold text-navy-900 hover:text-brand-blue"
+                            >
+                              <span>View All Services</span>
+                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Link>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            {SERVICES.map((srv) => (
+                              <Link
+                                key={srv.id}
+                                to={srv.path}
+                                className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-brand-blue-soft"
+                              >
+                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400">
+                                  <ServiceIcon name={srv.iconName} className="h-5 w-5" />
+                                </span>
+                                <span>
+                                  <span className="block font-display text-sm font-bold text-navy-900">
+                                    {srv.shortTitle}
+                                  </span>
+                                  <span className="block text-xs text-ink-500">{srv.tagline}</span>
+                                </span>
+                              </Link>
+                            ))}
+                          </div>
+                          <div className="mt-3 flex items-center justify-between rounded-xl bg-[#071D39] px-4 py-2.5 text-xs text-white">
+                            <span className="font-medium text-slate-200">
+                              Looking for our operating principles &amp; accountability model?
+                            </span>
+                            <Link to="/why-gss" className="shrink-0 font-bold text-gold-400 hover:underline">
+                              Why GSS &rarr;
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                </div>
-              )}
-            </div>
+                );
+              }
 
-            <a
-              href={sectionHref('#industries')}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/5 hover:text-gold-400"
-            >
-              Industries
-            </a>
-            <a
-              href={sectionHref('#compliance')}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/5 hover:text-gold-400"
-            >
-              Compliance
-            </a>
-            <a
-              href={sectionHref('#contact')}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/5 hover:text-gold-400"
-            >
-              Contact
-            </a>
+              return (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  className={`relative rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/5 ${
+                    active ? 'text-gold-400' : 'text-slate-200 hover:text-gold-400'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3.5 bottom-1.5 h-[2px] rounded-full bg-gold-500"
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right CTA & Mobile Menu Toggle */}
@@ -161,13 +189,13 @@ export function Header() {
               <Phone className="h-4 w-4 text-gold-500" aria-hidden="true" />
               <span>{COMPANY.phoneDisplay}</span>
             </a>
-            <a
-              href={sectionHref('#contact')}
+            <Link
+              to="/contact"
               className="hidden min-h-[44px] items-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 text-sm font-bold text-navy-950 shadow-md transition-colors hover:bg-gold-400 sm:inline-flex"
             >
               <span>Get Free Assessment</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </Link>
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -188,35 +216,95 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
-            className="max-h-[calc(100svh-72px)] space-y-1.5 overflow-y-auto border-t border-white/10 bg-[#071D39] px-5 pt-4 pb-8 shadow-2xl lg:hidden"
+            className="max-h-[calc(100svh-72px)] space-y-1 overflow-y-auto border-t border-white/10 bg-[#071D39] px-5 pt-4 pb-8 shadow-2xl lg:hidden"
           >
-            {[
-              { label: 'Home', href: sectionHref('#home') },
-              { label: 'Core Services', href: sectionHref('#services') },
-              { label: 'Why Choose GSS', href: sectionHref('#why-gss') },
-              { label: 'Quick Response Team (QRT)', href: sectionHref('#qrt') },
-              { label: 'Apartment & Facility Care', href: sectionHref('#apartment-management') },
-              { label: 'Industries We Serve', href: sectionHref('#industries') },
-              { label: 'Quality & Compliance', href: sectionHref('#compliance') },
-              { label: 'Contact Us', href: sectionHref('#contact') },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
+            <Link
+              to="/"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
+            >
+              Home
+            </Link>
+            <Link
+              to="/about"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
+            >
+              About Us
+            </Link>
+            <div>
+              <button
+                type="button"
+                aria-expanded={mobileServicesOpen}
+                onClick={() => setMobileServicesOpen((prev) => !prev)}
+                className="flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
               >
-                {item.label}
-              </a>
-            ))}
+                <span>Services</span>
+                <ChevronDown
+                  className={`h-5 w-5 text-gold-400 transition-transform ${
+                    mobileServicesOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+              {mobileServicesOpen && (
+                <div className="space-y-1 pb-2 pl-4">
+                  <Link
+                    to="/services"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[42px] items-center rounded-lg px-3 text-sm font-bold text-gold-400 hover:bg-white/10"
+                  >
+                    All Services Overview
+                  </Link>
+                  {SERVICES.map((srv) => (
+                    <Link
+                      key={srv.id}
+                      to={srv.path}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex min-h-[42px] items-center gap-2.5 rounded-lg px-3 text-sm text-slate-200 hover:bg-white/10"
+                    >
+                      <ServiceIcon name={srv.iconName} className="h-4 w-4 text-gold-400" />
+                      <span>{srv.shortTitle}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+            <Link
+              to="/industries"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
+            >
+              Industries We Serve
+            </Link>
+            <Link
+              to="/why-gss"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
+            >
+              Why Choose GSS
+            </Link>
+            <Link
+              to="/quality-compliance"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
+            >
+              Quality &amp; Compliance
+            </Link>
+            <Link
+              to="/contact"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
+            >
+              Contact Us
+            </Link>
             <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2">
-              <a
-                href={sectionHref('#contact')}
+              <Link
+                to="/contact"
                 onClick={() => setMobileOpen(false)}
                 className="flex min-h-[48px] items-center justify-center rounded-xl bg-gold-500 px-4 text-sm font-bold text-navy-950"
               >
                 Request Site Assessment
-              </a>
+              </Link>
               <a
                 href={COMPANY.phoneHref}
                 className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-bold text-white"

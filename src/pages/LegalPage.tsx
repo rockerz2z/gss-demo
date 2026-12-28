@@ -1,100 +1,194 @@
+import { Link } from 'react-router-dom';
+import { ShieldCheck, Phone, Mail, ArrowRight } from 'lucide-react';
 import { COMPANY } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
 import { PageBanner } from '../components/sections/PageBanner';
+
+const PRIVACY_SECTIONS = [
+  {
+    id: 'overview',
+    title: '1. Scope & Commitment',
+    body: [
+      `This Privacy Policy explains how ${COMPANY.name} ("GSS", "we", "our") handles information shared when you browse ${COMPANY.website} or contact us regarding security and facility management services.`,
+      'We respect the privacy of apartment associations, businesses, institutions, vendors, and website visitors. We do not sell, rent, or trade contact details to third parties.',
+    ],
+  },
+  {
+    id: 'collection',
+    title: '2. Information You Voluntarily Provide',
+    body: [
+      'When you use the Request a Site Assessment form, you may enter your name, organisation/RWA name, email address, phone number, property type, required services, site location, and project message.',
+      'This website currently operates without a server-side form database. Form entries are formatted locally inside your browser so you can send a pre-filled email directly to our official address or copy the enquiry text.',
+    ],
+  },
+  {
+    id: 'usage',
+    title: '3. How We Use Information',
+    body: [
+      'Contact details sent voluntarily via email or phone are used strictly to respond to your enquiry, schedule site assessments, prepare customised commercial proposals, and coordinate service discussions.',
+      'We retain business correspondence only as long as reasonably required for enquiry follow-up, contractual records, or applicable legal obligations.',
+    ],
+  },
+  {
+    id: 'cookies',
+    title: '4. Cookies & Third-Party Links',
+    body: [
+      'This website does not run advertising trackers or sell browsing profiles. External links (such as Google Maps directions) are governed by the privacy policies of those respective third-party platforms.',
+    ],
+  },
+  {
+    id: 'rights',
+    title: '5. Security & Your Choices',
+    body: [
+      'Please avoid emailing sensitive personal identification documents (such as Aadhaar/PAN numbers, banking credentials, or private passwords) through initial website enquiries.',
+      `To request correction or deletion of correspondence you have emailed to us, contact ${COMPANY.email} directly.`,
+    ],
+  },
+  {
+    id: 'contact',
+    title: '6. Policy Updates & Contact',
+    body: [
+      'We may update this Privacy Policy periodically as our website features or applicable laws evolve. Any updates will be published directly on this page with the revised effective date.',
+    ],
+  },
+];
+
+const TERMS_SECTIONS = [
+  {
+    id: 'overview',
+    title: '1. Informational Overview',
+    body: [
+      `Welcome to the official website of ${COMPANY.name} (${COMPANY.website}). All content on this site is provided strictly for general informational purposes to introduce our security and facility management capabilities.`,
+      'Nothing on this website constitutes a binding commercial offer, guaranteed manpower availability, fixed quotation, or representation of unverified statutory licences or awards.',
+    ],
+  },
+  {
+    id: 'agreements',
+    title: '2. Site-Specific Proposals & Agreements',
+    body: [
+      COMPANY.transparencyDisclaimer,
+      'Service scope, shift patterns, staffing strength, equipment, consumables, pricing, liability limits, and statutory obligations take effect only under a signed client-specific service agreement.',
+    ],
+  },
+  {
+    id: 'security-qrt',
+    title: '3. Security & Quick Response Team (QRT) Clarification',
+    body: [
+      'Private security personnel operate within assigned post orders, client instructions, and applicable law. Armed guarding is considered only where legally permitted with required licences, authorisations, and trained personnel.',
+      'QRT support is a coordination and response-assistance service for eligible sites. It is not a substitute for police, firefighting, ambulance, or other statutory emergency services, and no guaranteed response time is implied outside an executed agreement.',
+    ],
+  },
+  {
+    id: 'technical',
+    title: '4. Technical, STP & Regulated Works',
+    body: [
+      'Electrical, plumbing, STP monitoring, pump/motor care, swimming pool chemical handling, and pest-control services are executed or coordinated solely through suitably competent, qualified, or appropriately licensed personnel subject to relevant permits and safety procedures.',
+    ],
+  },
+  {
+    id: 'ip',
+    title: '5. Intellectual Property & Accuracy',
+    body: [
+      'The GSS name, official logo, written content, and site design remain the property of GSS Security and Facility Management Services. You may view and reference this website for evaluating our services; unauthorised reuse, logo modification, or misrepresentation is prohibited.',
+    ],
+  },
+  {
+    id: 'jurisdiction',
+    title: '6. Governing Law & Jurisdiction',
+    body: [
+      'These Terms & Conditions and any website-related disputes are governed by the laws of India, with Bengaluru, Karnataka as the primary place of business.',
+    ],
+  },
+];
 
 export function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
   const isPrivacy = type === 'privacy';
   const title = isPrivacy ? 'Privacy Policy' : 'Terms & Conditions';
   const path = isPrivacy ? '/privacy-policy' : '/terms-and-conditions';
+  const sections = isPrivacy ? PRIVACY_SECTIONS : TERMS_SECTIONS;
 
   return (
     <>
       <SeoHead
-        title={title}
-        description={`${title} for ${COMPANY.name} (${COMPANY.website}).`}
+        title={`${title} | GSS Security & Facility Management Services`}
+        description={`${title} governing the use of ${COMPANY.name} (${COMPANY.website}).`}
         canonicalPath={path}
       />
 
       <PageBanner
-        eyebrow="Legal Information"
+        eyebrow="Legal & Transparency"
         title={title}
-        description={`Information governing the use of the official ${COMPANY.name} website.`}
+        description={`Official policy information for ${COMPANY.name} • Effective December 2026`}
         breadcrumbs={[{ label: title }]}
       />
 
-      <section className="bg-white py-16 lg:py-20">
-        <div className="site-container max-w-4xl space-y-6 text-sm leading-relaxed text-ink-700 sm:text-base">
-          {isPrivacy ? (
-            <>
-              <h2 className="font-display text-2xl font-bold text-navy-900">
-                1. Information You Share
-              </h2>
-              <p>
-                This website is an informational corporate website for {COMPANY.name}. When you
-                use the Request a Site Assessment form, your details are compiled locally in
-                your browser to open a draft email addressed to{' '}
-                <a href={COMPANY.emailHref} className="font-semibold text-brand-blue underline">
+      <section className="bg-surface-bg py-16 lg:py-20">
+        <div className="site-container grid items-start gap-8 lg:grid-cols-12">
+          {/* Sticky Table of Contents */}
+          <aside className="space-y-5 lg:sticky lg:top-28 lg:col-span-4">
+            <div className="rounded-3xl border border-navy-900/10 bg-white p-6 shadow-sm">
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-blue">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                On This Page
+              </p>
+              <nav aria-label="Document sections" className="space-y-1.5">
+                {sections.map((sec) => (
+                  <a
+                    key={sec.id}
+                    href={`#${sec.id}`}
+                    className="block rounded-xl px-3 py-2 text-sm font-medium text-ink-700 transition-colors hover:bg-brand-blue-soft hover:text-navy-900"
+                  >
+                    {sec.title}
+                  </a>
+                ))}
+              </nav>
+            </div>
+
+            <div className="rounded-3xl bg-[#071D39] p-6 text-white">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
+                Questions?
+              </p>
+              <p className="mt-2 text-sm text-slate-200">{COMPANY.fullAddress}</p>
+              <div className="mt-4 space-y-2.5 text-sm">
+                <a href={COMPANY.phoneHref} className="flex items-center gap-2 font-bold text-white hover:text-gold-400">
+                  <Phone className="h-4 w-4 text-gold-400" aria-hidden="true" />
+                  {COMPANY.phoneDisplay}
+                </a>
+                <a href={COMPANY.emailHref} className="flex items-center gap-2 break-all text-slate-200 hover:text-gold-400">
+                  <Mail className="h-4 w-4 text-gold-400" aria-hidden="true" />
                   {COMPANY.email}
                 </a>
-                . This website does not store form submissions on a separate server database.
-              </p>
+              </div>
+              <Link
+                to={isPrivacy ? '/terms-and-conditions' : '/privacy-policy'}
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-gold-400 hover:underline"
+              >
+                <span>View {isPrivacy ? 'Terms & Conditions' : 'Privacy Policy'}</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </aside>
 
-              <h2 className="font-display text-2xl font-bold text-navy-900">
-                2. Direct Communication
-              </h2>
-              <p>
-                Information shared voluntarily via email or phone is used solely to respond to
-                your enquiry, coordinate site assessments and prepare requested service
-                proposals.
-              </p>
+          {/* Main Document Card */}
+          <article className="space-y-8 rounded-3xl border border-navy-900/10 bg-white p-7 shadow-sm sm:p-10 lg:col-span-8">
+            {sections.map((sec) => (
+              <section key={sec.id} id={sec.id} className="scroll-mt-28 border-b border-slate-100 pb-7 last:border-b-0 last:pb-0">
+                <h2 className="font-display text-xl font-bold text-navy-900 sm:text-2xl">
+                  {sec.title}
+                </h2>
+                <div className="mt-3 space-y-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+                  {sec.body.map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                </div>
+              </section>
+            ))}
 
-              <h2 className="font-display text-2xl font-bold text-navy-900">
-                3. Contact Details
-              </h2>
-              <p>
-                {COMPANY.name}
-                <br />
-                {COMPANY.fullAddress}
-                <br />
-                Phone: {COMPANY.phoneDisplay} | Email: {COMPANY.email}
-              </p>
-            </>
-          ) : (
-            <>
-              <h2 className="font-display text-2xl font-bold text-navy-900">
-                1. Informational Overview
-              </h2>
-              <p>
-                The content on this website provides a general overview of the security and
-                facility management services offered by {COMPANY.name}. It does not constitute
-                a binding commercial offer, contract or guarantee of service availability at
-                any specific location.
-              </p>
-
-              <h2 className="font-display text-2xl font-bold text-navy-900">
-                2. Site-Specific Scope &amp; Agreements
-              </h2>
-              <p>{COMPANY.transparencyDisclaimer}</p>
-
-              <h2 className="font-display text-2xl font-bold text-navy-900">
-                3. Emergency Services Clarification
-              </h2>
-              <p>
-                Private security personnel and Quick Response Team (QRT) arrangements operate
-                within agreed duties and applicable law. They are not a substitute for police,
-                fire, ambulance or other statutory emergency services.
-              </p>
-
-              <h2 className="font-display text-2xl font-bold text-navy-900">
-                4. Technical Works
-              </h2>
-              <p>
-                Technical, electrical, plumbing, STP and water-treatment tasks are undertaken
-                by suitably competent personnel subject to qualifications, permits, safety
-                procedures and specialist approvals.
-              </p>
-            </>
-          )}
+            <div className="rounded-2xl border border-brand-blue/25 bg-brand-blue-soft p-5 text-xs leading-relaxed text-navy-900 sm:text-sm">
+              <strong>Last updated:</strong> December 2026 &bull; Official entity:{' '}
+              <strong>{COMPANY.name}</strong>, K R Puram, Bengaluru, Karnataka – 560036.
+            </div>
+          </article>
         </div>
       </section>
     </>
