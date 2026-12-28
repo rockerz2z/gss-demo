@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
 import {
   COMPANY,
   WHY_CHOOSE_GSS,
@@ -9,17 +10,16 @@ import {
   WORKING_PROCESS,
 } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
-import { PageBanner } from '../components/sections/PageBanner';
 import { CTASection } from '../components/sections/CTASection';
 import { PrimaryButton } from '../components/ui/Buttons';
 import { ARCHITECTURAL_EASE } from '../components/ui/MotionPrimitives';
 
 const DELIVERABLES = [
-  'Property overview, pain points & operating hours captured',
-  'Physical walkthrough covering gates, assets & staffing zones',
-  'Draft scope of work, post orders, schedules & escalation matrix',
-  'Commercial quote stating assumptions, inclusions & exclusions',
-  'Deployment after contract sign-off & required statutory approvals',
+  'Property overview, operational gaps and expectations documented',
+  'Physical walkthrough covering gates, assets and staffing zones',
+  'Draft scope of work, post orders, schedules and escalation matrix',
+  'Commercial proposal stating assumptions, inclusions and exclusions',
+  'Mobilisation after contract sign-off and applicable statutory approvals',
 ];
 
 export function WhyGssPage() {
@@ -28,37 +28,58 @@ export function WhyGssPage() {
   return (
     <>
       <SeoHead
-        title="Why Partner with GSS"
+        title="Why Partner with GSS | Trust & Accountability"
         description="Discover why residential associations, corporates and industrial facilities choose GSS for integrated coordination, site-specific planning and operational discipline."
         canonicalPath="/why-gss"
       />
 
-      <PageBanner
-        eyebrow="Why Partner With GSS"
-        title="A service relationship built on trust and accountability."
-        description={COMPANY.commitment}
-        breadcrumbs={[{ label: 'Why GSS' }]}
-        image="/assets/security/operations-control-room.webp"
-        imageAlt="GSS operations specialist monitoring commercial site feeds"
-      />
-
-      {/* 6 Pillars + 3-Officer GSS Team Collage */}
-      <section className="bg-white py-16 lg:py-24">
+      {/* UNIQUE OVERSIZED TYPOGRAPHY WHITE HERO */}
+      <section className="border-b border-navy-900/10 bg-white pt-28 pb-14 sm:pt-32 lg:pt-36 lg:pb-20">
         <div className="site-container">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              {WHY_CHOOSE_GSS.map((item) => (
-                <div
-                  key={item.number}
-                  className="rounded-2xl border border-navy-900/10 bg-surface-bg p-6"
-                >
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-navy-900 font-display text-xs font-bold text-gold-400">
-                    {item.number}
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex items-center gap-1.5 text-xs font-medium text-ink-500"
+          >
+            <Link to="/" className="hover:text-navy-900">
+              Home
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
+            <span className="font-bold text-brand-blue">Why GSS</span>
+          </nav>
+
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex rounded-full bg-gold-100 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-navy-900">
+                Why Partner With GSS
+              </span>
+              <h1 className="mt-5 font-display text-4xl font-bold leading-[1.02] text-navy-900 sm:text-5xl lg:text-[4.1rem]">
+                Trust is built
+                <span className="block text-brand-blue">through the details.</span>
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-500">
+                {COMPANY.commitment}
+              </p>
+              <div className="mt-7 flex flex-wrap gap-2.5 text-xs font-bold text-navy-900">
+                {['No Fragmented Vendors', 'Site-Specific SOPs', 'Clear Escalation'].map((chip) => (
+                  <span
+                    key={chip}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-navy-900/15 bg-surface-bg px-3.5 py-2"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+                    {chip}
                   </span>
-                  <h2 className="mt-3 font-display text-lg font-bold text-navy-900">{item.title}</h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{item.description}</p>
-                </div>
-              ))}
+                ))}
+              </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <PrimaryButton to="/contact">Schedule a Walkthrough</PrimaryButton>
+                <Link
+                  to="/quality-compliance"
+                  className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-navy-900/20 px-6 py-3 text-sm font-bold text-navy-900 hover:bg-navy-900 hover:text-white"
+                >
+                  <span>Quality &amp; Compliance</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
             <div className="flex justify-center lg:col-span-5">
@@ -67,7 +88,7 @@ export function WhyGssPage() {
                 alt="GSS uniformed female security officer and two GSS fire safety drill officers"
                 width={1000}
                 height={928}
-                loading="lazy"
+                loading="eager"
                 className="h-auto w-full max-w-[460px] object-contain"
               />
             </div>
@@ -75,55 +96,59 @@ export function WhyGssPage() {
         </div>
       </section>
 
-      {/* People, Training & Supervision */}
-      <section className="bg-[#041226] py-16 text-white lg:py-24">
+      {/* EDITORIAL NUMBERED LEDGER (Alternating Rows — NOT card boxes!) */}
+      <section className="bg-surface-bg py-16 lg:py-24">
         <div className="site-container">
-          <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
-            People, Training &amp; Supervision
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-blue">
+            Six Operational Pillars
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-bold text-navy-900 sm:text-4xl">
+            How GSS keeps standards visible every day.
           </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PEOPLE_FRAMEWORK.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-gold-500/35 bg-[#092042] p-6"
-              >
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4.5 w-4.5 text-gold-400" aria-hidden="true" />
-                  <h3 className="font-display text-lg font-bold text-white">{item.title}</h3>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-slate-200">{item.description}</p>
-              </div>
-            ))}
-          </div>
 
-          <div className="mt-12 grid gap-3 border-t border-white/15 pt-8 sm:grid-cols-5">
-            {QUALITY_CYCLE.map((c, idx) => (
-              <div key={c.stage} className="rounded-xl border border-white/15 bg-[#071D39] p-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-sm font-bold text-gold-400">{c.stage}</span>
-                  {idx < QUALITY_CYCLE.length - 1 && (
-                    <ArrowRight className="hidden h-4 w-4 text-white/40 sm:block" aria-hidden="true" />
-                  )}
-                </div>
-                <p className="mt-1.5 text-xs text-slate-200">{c.detail}</p>
+          <div className="mt-10 divide-y divide-navy-900/12 border-y border-navy-900/12">
+            {WHY_CHOOSE_GSS.map((item) => (
+              <div
+                key={item.number}
+                className="grid items-baseline gap-4 py-7 sm:py-8 md:grid-cols-12"
+              >
+                <span className="font-display text-2xl font-bold text-gold-600 md:col-span-2">
+                  {item.number}
+                </span>
+                <h3 className="font-display text-xl font-bold text-navy-900 sm:text-2xl md:col-span-4">
+                  {item.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-ink-500 sm:text-base md:col-span-6">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Interactive 5-Step Mobilisation Stepper */}
-      <section className="bg-surface-bg py-16 lg:py-24">
+      {/* INTERACTIVE 5-STEP MOBILISATION TIMELINE */}
+      <section className="bg-[#041226] py-16 text-white lg:py-24">
         <div className="site-container">
-          <h2 className="font-display text-3xl font-bold text-navy-900 sm:text-4xl">
-            How We Start Working Together
-          </h2>
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
+                Working Process
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
+                Five clear steps to mobilisation.
+              </h2>
+            </div>
+            <p className="text-sm text-slate-300">
+              Click any step below to view the deliverable.
+            </p>
+          </div>
 
-          <div className="mt-8 mb-5 hidden h-1.5 w-full overflow-hidden rounded-full bg-slate-200 lg:block">
+          <div className="mt-8 mb-6 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
             <motion.div
               animate={{ width: `${((step + 1) / WORKING_PROCESS.length) * 100}%` }}
               transition={{ duration: 0.4, ease: ARCHITECTURAL_EASE }}
-              className="h-full rounded-full bg-navy-900"
+              className="h-full rounded-full bg-gold-500"
             />
           </div>
 
@@ -137,35 +162,81 @@ export function WhyGssPage() {
                   onClick={() => setStep(idx)}
                   className={`rounded-2xl border p-5 text-left transition-colors ${
                     active
-                      ? 'border-navy-900 bg-navy-900 text-white'
-                      : 'border-navy-900/10 bg-white text-navy-900 hover:border-brand-blue'
+                      ? 'border-gold-400 bg-[#0D2E5E]'
+                      : 'border-white/15 bg-[#092042] hover:border-gold-400/70'
                   }`}
                 >
                   <span
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl font-display text-sm font-bold ${
-                      active ? 'bg-gold-500 text-navy-950' : 'bg-navy-900 text-gold-400'
+                    className={`inline-flex h-8 w-8 items-center justify-center rounded-lg font-display text-xs font-bold ${
+                      active ? 'bg-gold-500 text-navy-950' : 'bg-white/10 text-gold-400'
                     }`}
                   >
                     {p.step}
                   </span>
-                  <h3 className="mt-3 font-display text-base font-bold uppercase">{p.title}</h3>
-                  <p className={`mt-1.5 text-xs leading-relaxed ${active ? 'text-slate-200' : 'text-ink-500'}`}>
-                    {p.description}
-                  </p>
+                  <h3 className="mt-3 font-display text-base font-bold uppercase text-white">
+                    {p.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{p.description}</p>
                 </button>
               );
             })}
           </div>
 
-          <div className="mt-5 rounded-2xl border border-brand-blue/25 bg-brand-blue-soft px-5 py-4 text-sm text-navy-900">
-            <strong className="uppercase text-brand-blue">
-              Step {WORKING_PROCESS[step].step} Deliverable:
-            </strong>{' '}
-            {DELIVERABLES[step]}
+          <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl border border-gold-500/40 bg-[#071D39] px-6 py-5 sm:flex-row sm:items-center">
+            <p className="text-sm text-white">
+              <strong className="uppercase text-gold-400">
+                Step {WORKING_PROCESS[step].step} Output:
+              </strong>{' '}
+              {DELIVERABLES[step]}
+            </p>
+            <Link
+              to="/contact"
+              className="shrink-0 text-sm font-bold text-gold-400 hover:text-gold-300"
+            >
+              Start Step 01 &rarr;
+            </Link>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-8">
-            <PrimaryButton to="/contact">Request a Site Assessment</PrimaryButton>
+      {/* Compact People + Cycle White Footer Strip */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="site-container">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-blue">
+                People &amp; Discipline
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold text-navy-900">
+                Trained teams supported by active supervision.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-500">
+                Operational quality is sustained through structured induction, attendance checks,
+                refresher training and documented supervisory visits.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {QUALITY_CYCLE.map((c) => (
+                  <span
+                    key={c.stage}
+                    className="rounded-lg bg-navy-900 px-3 py-1.5 font-display text-xs font-bold text-gold-400"
+                  >
+                    {c.stage}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+              {PEOPLE_FRAMEWORK.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl border border-navy-900/10 bg-surface-bg p-4"
+                >
+                  <p className="font-display text-sm font-bold text-navy-900">{item.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-500">{item.description}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

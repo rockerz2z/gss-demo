@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronRight, ShieldAlert } from 'lucide-react';
 import { SERVICES } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
-import { PageBanner } from '../components/sections/PageBanner';
 import { CTASection } from '../components/sections/CTASection';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
 
@@ -63,105 +62,160 @@ export function ServicesOverviewPage() {
         canonicalPath="/services"
       />
 
-      <PageBanner
-        eyebrow="All Services • Common Overview"
-        title="Integrated protection and facility support tailored to your site."
-        description="GSS structures service packages around your property layout, operating hours, risk profile and agreed service-level expectations."
-        breadcrumbs={[{ label: 'Services' }]}
-        image="/assets/security/lobby-access-control.webp"
-        imageAlt="Modern corporate lobby with automated access control turnstiles"
-      />
-
-      {/* Quick Jump Solid-Navy Icon Strip (matching Homepage Popular Solutions) */}
-      <section className="border-b border-navy-900/10 bg-white py-8">
+      {/* UNIQUE BENTO DIRECTORY HERO — 6 interactive jump-cards built directly inside hero */}
+      <section className="bg-[#041226] pt-28 pb-16 text-white sm:pt-32 lg:pt-36">
         <div className="site-container">
-          <div className="grid grid-cols-2 divide-x divide-y divide-slate-100 overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-sm sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-5 flex items-center gap-1.5 text-xs text-slate-300"
+          >
+            <Link to="/" className="hover:text-gold-400">
+              Home
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 text-white/35" aria-hidden="true" />
+            <span className="font-semibold text-gold-400">Services</span>
+          </nav>
+
+          <div className="grid items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
+                6 Service Verticals &bull; One Coordinated Partner
+              </p>
+              <h1 className="mt-3 font-display text-4xl font-bold leading-[1.04] text-white sm:text-5xl lg:text-[3.75rem]">
+                Every service line under one roof.
+              </h1>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+                Combine guarding, Quick Response Team support, housekeeping, technical upkeep,
+                apartment management and amenities care—or start with a single focused vertical.
+              </p>
+            </div>
+          </div>
+
+          {/* Interactive 6-Tile Service Directory inside Hero */}
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((srv) => (
               <Link
                 key={srv.id}
                 to={srv.path}
-                className="group flex flex-col items-center bg-brand-blue-soft/35 p-4 text-center transition-colors hover:bg-brand-blue-soft"
+                className="group flex items-start justify-between gap-4 rounded-2xl border border-white/15 bg-[#092042] p-5 transition-all hover:border-gold-400 hover:bg-[#0D2E5E]"
               >
-                <span className="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-navy-900 text-gold-400 group-hover:bg-brand-blue group-hover:text-white">
-                  <ServiceIcon name={srv.iconName} className="h-5 w-5" />
-                </span>
-                <span className="font-display text-xs font-bold text-navy-900">
-                  {srv.shortTitle}
-                </span>
+                <div className="flex items-start gap-3.5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500 text-navy-950">
+                    <ServiceIcon name={srv.iconName} className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <span className="font-mono text-[10px] font-bold text-gold-400">
+                      {srv.number}
+                    </span>
+                    <h2 className="font-display text-base font-bold text-white">
+                      {srv.shortTitle}
+                    </h2>
+                    <p className="mt-0.5 text-xs text-slate-300">{srv.tagline}</p>
+                  </div>
+                </div>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-white/40 transition-colors group-hover:text-gold-400"
+                  aria-hidden="true"
+                />
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Alternating Service Overview Cards */}
+      {/* ASYMMETRICAL BENTO SERVICE SHOWCASE */}
       <section className="bg-surface-bg py-16 lg:py-24">
-        <div className="site-container space-y-8">
-          {SERVICES.map((service, idx) => {
-            const reverse = idx % 2 === 1;
-            return (
-              <article
-                key={service.id}
-                className="overflow-hidden rounded-3xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-8"
-              >
-                <div className="grid items-center gap-8 lg:grid-cols-12">
-                  <div className={`lg:col-span-5 ${reverse ? 'lg:order-2' : ''}`}>
-                    <div className="overflow-hidden rounded-2xl bg-navy-900">
-                      <img
-                        src={service.image}
-                        alt={service.imageAlt}
-                        width={1152}
-                        height={864}
-                        loading="lazy"
-                        className="aspect-[4/3] w-full object-cover"
-                      />
-                    </div>
+        <div className="site-container">
+          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-blue">
+                Detailed Capabilities
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-bold text-navy-900 sm:text-4xl">
+                Choose a vertical to explore its full page.
+              </h2>
+            </div>
+            <Link
+              to="/contact"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gold-500 px-5 py-2.5 text-sm font-bold text-navy-950 hover:bg-gold-400"
+            >
+              <span>Request Custom Proposal</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-12">
+            {SERVICES.map((service, idx) => {
+              // Varied bento widths: 7+5, 5+7, 7+5
+              const isWide = idx === 0 || idx === 3 || idx === 4;
+              return (
+                <article
+                  key={service.id}
+                  className={`flex flex-col overflow-hidden rounded-3xl border border-navy-900/10 bg-white shadow-sm transition-all hover:shadow-md ${
+                    isWide ? 'lg:col-span-7' : 'lg:col-span-5'
+                  }`}
+                >
+                  <div className="relative aspect-[16/9] overflow-hidden bg-navy-900">
+                    <img
+                      src={service.image}
+                      alt={service.imageAlt}
+                      width={1152}
+                      height={864}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-xl bg-[#041226]/90 px-3 py-1.5 font-mono text-xs font-bold text-gold-400">
+                      <ServiceIcon name={service.iconName} className="h-3.5 w-3.5" />
+                      <span>{service.number}</span>
+                    </span>
                   </div>
-                  <div className={`lg:col-span-7 ${reverse ? 'lg:order-1' : ''}`}>
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-navy-900 text-gold-400">
-                        <ServiceIcon name={service.iconName} className="h-5 w-5" />
-                      </span>
-                      <span className="text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">
-                        {service.number} &bull; {service.tagline}
-                      </span>
+
+                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                    <div>
+                      <h3 className="font-display text-2xl font-bold text-navy-900">
+                        {service.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-500">
+                        {service.summary}
+                      </p>
+                      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                        {service.highlights.slice(0, isWide ? 4 : 2).map((h) => (
+                          <li
+                            key={h}
+                            className="flex items-start gap-2 text-xs font-medium text-ink-700"
+                          >
+                            <CheckCircle2
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-blue"
+                              aria-hidden="true"
+                            />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <h2 className="mt-4 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
-                      {service.title}
-                    </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-ink-500 sm:text-base">
-                      {service.description}
-                    </p>
 
-                    <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
-                      {service.highlights.slice(0, 4).map((h) => (
-                        <li key={h} className="flex items-start gap-2 text-xs font-medium text-ink-700 sm:text-sm">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-6 flex flex-wrap gap-3">
+                    <div className="mt-6 flex flex-wrap gap-2.5 border-t border-slate-100 pt-5">
                       <Link
                         to={service.path}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-brand-blue"
+                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-navy-900 px-5 py-2 text-xs font-bold text-white hover:bg-brand-blue sm:text-sm"
                       >
-                        <span>View {service.shortTitle}</span>
+                        <span>Open Page</span>
                         <ArrowRight className="h-4 w-4 text-gold-400" aria-hidden="true" />
                       </Link>
                       <Link
                         to={`/contact?service=${encodeURIComponent(SERVICE_CONTACT_LABEL[service.id] ?? service.shortTitle)}`}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-navy-900/15 px-5 py-2.5 text-sm font-bold text-navy-900 hover:bg-brand-blue-soft"
+                        className="inline-flex min-h-[42px] items-center rounded-xl border border-navy-900/15 px-4 py-2 text-xs font-bold text-navy-900 hover:bg-brand-blue-soft sm:text-sm"
                       >
-                        <span>Request Quote</span>
+                        Request Quote
                       </Link>
                     </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -170,14 +224,14 @@ export function ServicesOverviewPage() {
         <div className="site-container">
           <div className="mb-8 max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-blue">
-              Integrated Overview
+              At-a-Glance Comparison
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold text-navy-900 sm:text-4xl">
               Service Scope &amp; Reporting Matrix
             </h2>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-navy-900/10 bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-2xl border border-navy-900/12 bg-white shadow-sm">
             <table className="w-full min-w-[680px] text-left text-sm">
               <thead className="bg-[#071D39] text-white">
                 <tr>

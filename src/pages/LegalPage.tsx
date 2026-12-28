@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Phone, Mail, ArrowRight } from 'lucide-react';
+import { ChevronRight, Mail, Phone, ShieldCheck } from 'lucide-react';
 import { COMPANY } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
-import { PageBanner } from '../components/sections/PageBanner';
 
 const PRIVACY_SECTIONS = [
   {
@@ -115,28 +114,67 @@ export function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
         canonicalPath={path}
       />
 
-      <PageBanner
-        eyebrow="Legal & Transparency"
-        title={title}
-        description={`Official policy information for ${COMPANY.name} • Effective December 2026`}
-        breadcrumbs={[{ label: title }]}
-      />
+      {/* UNIQUE MINIMAL WHITE LEGAL MASTHEAD WITH DOCUMENT SWITCHER TABS */}
+      <section className="border-b border-navy-900/15 bg-white pt-28 pb-10 sm:pt-32 lg:pt-36">
+        <div className="site-container">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-5 flex items-center gap-1.5 text-xs font-medium text-ink-500"
+          >
+            <Link to="/" className="hover:text-navy-900">
+              Home
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 text-ink-400" aria-hidden="true" />
+            <span className="font-bold text-navy-900">{title}</span>
+          </nav>
 
-      <section className="bg-surface-bg py-16 lg:py-20">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-brand-blue">
+                Legal Center &bull; Effective December 2026
+              </p>
+              <h1 className="mt-2 font-display text-3xl font-bold text-navy-900 sm:text-5xl">
+                {title}
+              </h1>
+            </div>
+
+            {/* Instant Legal Doc Switcher */}
+            <div className="inline-flex rounded-full border border-navy-900/15 bg-surface-bg p-1">
+              <Link
+                to="/privacy-policy"
+                className={`rounded-full px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+                  isPrivacy ? 'bg-navy-900 text-gold-400' : 'text-ink-700 hover:text-navy-900'
+                }`}
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                to="/terms-and-conditions"
+                className={`rounded-full px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+                  !isPrivacy ? 'bg-navy-900 text-gold-400' : 'text-ink-700 hover:text-navy-900'
+                }`}
+              >
+                Terms &amp; Conditions
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-surface-bg py-14 lg:py-20">
         <div className="site-container grid items-start gap-8 lg:grid-cols-12">
-          {/* Sticky Table of Contents */}
           <aside className="space-y-5 lg:sticky lg:top-28 lg:col-span-4">
-            <div className="rounded-3xl border border-navy-900/10 bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-navy-900/10 bg-white p-6">
               <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-blue">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 On This Page
               </p>
-              <nav aria-label="Document sections" className="space-y-1.5">
+              <nav aria-label="Document sections" className="space-y-1">
                 {sections.map((sec) => (
                   <a
                     key={sec.id}
                     href={`#${sec.id}`}
-                    className="block rounded-xl px-3 py-2 text-sm font-medium text-ink-700 transition-colors hover:bg-brand-blue-soft hover:text-navy-900"
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-ink-700 transition-colors hover:bg-brand-blue-soft hover:text-navy-900"
                   >
                     {sec.title}
                   </a>
@@ -144,35 +182,37 @@ export function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
               </nav>
             </div>
 
-            <div className="rounded-3xl bg-[#071D39] p-6 text-white">
+            <div className="rounded-2xl bg-[#071D39] p-6 text-white">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
-                Questions?
+                Legal Contact
               </p>
               <p className="mt-2 text-sm text-slate-200">{COMPANY.fullAddress}</p>
               <div className="mt-4 space-y-2.5 text-sm">
-                <a href={COMPANY.phoneHref} className="flex items-center gap-2 font-bold text-white hover:text-gold-400">
+                <a
+                  href={COMPANY.phoneHref}
+                  className="flex items-center gap-2 font-bold text-white hover:text-gold-400"
+                >
                   <Phone className="h-4 w-4 text-gold-400" aria-hidden="true" />
                   {COMPANY.phoneDisplay}
                 </a>
-                <a href={COMPANY.emailHref} className="flex items-center gap-2 break-all text-slate-200 hover:text-gold-400">
+                <a
+                  href={COMPANY.emailHref}
+                  className="flex items-center gap-2 break-all text-slate-200 hover:text-gold-400"
+                >
                   <Mail className="h-4 w-4 text-gold-400" aria-hidden="true" />
                   {COMPANY.email}
                 </a>
               </div>
-              <Link
-                to={isPrivacy ? '/terms-and-conditions' : '/privacy-policy'}
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-gold-400 hover:underline"
-              >
-                <span>View {isPrivacy ? 'Terms & Conditions' : 'Privacy Policy'}</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
             </div>
           </aside>
 
-          {/* Main Document Card */}
-          <article className="space-y-8 rounded-3xl border border-navy-900/10 bg-white p-7 shadow-sm sm:p-10 lg:col-span-8">
+          <article className="space-y-8 rounded-2xl border border-navy-900/10 bg-white p-7 sm:p-10 lg:col-span-8">
             {sections.map((sec) => (
-              <section key={sec.id} id={sec.id} className="scroll-mt-28 border-b border-slate-100 pb-7 last:border-b-0 last:pb-0">
+              <section
+                key={sec.id}
+                id={sec.id}
+                className="scroll-mt-28 border-b border-slate-100 pb-7 last:border-b-0 last:pb-0"
+              >
                 <h2 className="font-display text-xl font-bold text-navy-900 sm:text-2xl">
                   {sec.title}
                 </h2>
@@ -184,7 +224,7 @@ export function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
               </section>
             ))}
 
-            <div className="rounded-2xl border border-brand-blue/25 bg-brand-blue-soft p-5 text-xs leading-relaxed text-navy-900 sm:text-sm">
+            <div className="rounded-xl border border-brand-blue/25 bg-brand-blue-soft p-5 text-xs leading-relaxed text-navy-900 sm:text-sm">
               <strong>Last updated:</strong> December 2026 &bull; Official entity:{' '}
               <strong>{COMPANY.name}</strong>, K R Puram, Bengaluru, Karnataka – 560036.
             </div>
