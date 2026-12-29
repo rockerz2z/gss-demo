@@ -216,8 +216,8 @@ const RESIDENTIAL_TABS = [
     title: 'One Point of Coordination',
     desc: 'A dedicated facility or estate manager anchors daily manpower planning, vendor follow-up, association communication, inspections, and monthly reporting.',
     points: ['Daily site rounds & checklists', 'Monthly RWA reporting', 'Vendor follow-up & registers'],
-    img: '/assets/apartments/gated-community-towers.webp',
-    alt: 'Modern gated residential apartment community',
+    img: '/assets/services/core-apartment.webp',
+    alt: 'Uniformed residential security guard stationed at a gated Bengaluru apartment community',
   },
   {
     id: 'gate',
@@ -236,8 +236,8 @@ const RESIDENTIAL_TABS = [
     title: 'Spotless Common Areas',
     desc: 'Daily schedules covering tower lobbies, staircases, lifts, corridors, basements, clubhouses, washrooms, and waste collection points.',
     points: ['Zoned cleaning checklists', 'Periodic deep cleaning', 'Waste segregation support'],
-    img: '/assets/housekeeping/commercial-marble-lobby.webp',
-    alt: 'Spotless polished marble building lobby',
+    img: '/assets/services/core-housekeeping.webp',
+    alt: 'Two uniformed housekeeping staff maintaining a polished marble lobby',
   },
   {
     id: 'tech',
@@ -246,8 +246,8 @@ const RESIDENTIAL_TABS = [
     title: 'Essential Systems Upkeep',
     desc: 'Common-area electrical checks, routine plumbing support, pump/motor monitoring, and STP logs delivered through suitably competent staff.',
     points: ['Electrical & plumbing support', 'Pump & tank monitoring', 'STP log coordination'],
-    img: '/assets/engineering/utility-pump-room.webp',
-    alt: 'Organized electrical and pump utility plant room',
+    img: '/assets/services/core-technical.webp',
+    alt: 'Facility maintenance technician inspecting electrical and pump utility systems',
   },
   {
     id: 'amenities',
@@ -256,8 +256,8 @@ const RESIDENTIAL_TABS = [
     title: 'Leisure & Outdoor Care',
     desc: 'Coordinated pool upkeep, landscaping, gardening, and qualified pest-control scheduling keep shared spaces clean and welcoming.',
     points: ['Pool water-quality checks', 'Lawn & garden upkeep', 'Pest-control scheduling'],
-    img: '/assets/amenities/pool-and-landscaping.webp',
-    alt: 'Residential swimming pool surrounded by manicured landscaping',
+    img: '/assets/services/core-amenities.webp',
+    alt: 'Uniformed facility staff maintaining landscaping beside a residential swimming pool',
   },
 ];
 
@@ -266,56 +266,56 @@ const INDUSTRIES_LIST = [
     title: 'Apartments & Gated Communities',
     cat: 'Residential',
     icon: Home,
-    img: '/assets/apartments/gated-community-towers.webp',
+    img: '/assets/services/core-apartment.webp',
     desc: 'Integrated estate management, gate security, housekeeping, technical maintenance & amenities.',
   },
   {
     title: 'IT Parks & Corporate Offices',
     cat: 'Commercial',
     icon: Building2,
-    img: '/assets/industries/it-park-campus.webp',
+    img: '/assets/services/core-security.webp',
     desc: 'Reception security, access control, visitor experience, housekeeping & workplace support.',
   },
   {
     title: 'Factories & Manufacturing',
     cat: 'Industrial',
     icon: Factory,
-    img: '/assets/industries/manufacturing-gatehouse.webp',
+    img: '/assets/services/core-technical.webp',
     desc: 'Industrial guarding, gate & material logs, perimeter observation & facility upkeep.',
   },
   {
     title: 'Warehouses & Logistics',
     cat: 'Industrial',
     icon: Warehouse,
-    img: '/assets/industries/warehouse-logistics.webp',
+    img: '/assets/services/core-qrt.webp',
     desc: 'Entry/exit vehicle records, dispatch monitoring, perimeter rounds & operational cleaning.',
   },
   {
     title: 'Hospitals & Healthcare',
     cat: 'Institutional',
     icon: HeartPulse,
-    img: '/assets/industries/hospital-atrium.webp',
+    img: '/assets/services/core-housekeeping.webp',
     desc: 'Sensitive access management, visitor assistance & public-area hygiene aligned to protocols.',
   },
   {
     title: 'Schools & Educational Campuses',
     cat: 'Institutional',
     icon: GraduationCap,
-    img: '/assets/security/lobby-access-control.webp',
+    img: '/assets/hero/hero-security.webp',
     desc: 'Controlled campus gate security, visitor verification, housekeeping & grounds upkeep.',
   },
   {
     title: 'Retail & Commercial Complexes',
     cat: 'Commercial',
     icon: ShoppingBag,
-    img: '/assets/housekeeping/commercial-marble-lobby.webp',
+    img: '/assets/services/core-security.webp',
     desc: 'Customer-facing security, crowd observation, parking support & high-footfall cleanliness.',
   },
   {
     title: 'Hotels & Hospitality',
     cat: 'Commercial',
     icon: Hotel,
-    img: '/assets/amenities/pool-and-landscaping.webp',
+    img: '/assets/services/core-amenities.webp',
     desc: 'Courteous entrance security, public-area presentation, pool/garden & back-of-house support.',
   },
 ];
@@ -341,29 +341,29 @@ const SPECIALISED_SOLUTIONS = [
     key: 'housekeeping',
     title: 'Zoned Housekeeping',
     desc: 'Lobbies, corridors, washrooms, basements, deep cleaning, area-wise checklists, and supervisor checks.',
-    img: '/assets/housekeeping/commercial-marble-lobby.webp',
-    alt: 'Gleaming commercial building lobby maintained with zoned housekeeping',
+    img: '/assets/services/core-housekeeping.webp',
+    alt: 'Two uniformed housekeeping staff maintaining a commercial lobby',
   },
   {
     key: 'technical',
     title: 'Electrical, Plumbing & STP',
     desc: 'Preventive maintenance calendars, pumps, motors, water systems, and STP support by competent staff.',
-    img: '/assets/engineering/utility-pump-room.webp',
-    alt: 'Commercial electrical switchgear and water pump utility room',
+    img: '/assets/services/core-technical.webp',
+    alt: 'Facility maintenance technician checking utility room gauges',
   },
   {
     key: 'amenities',
     title: 'Pool, Garden & Outdoor',
     desc: 'Pool water-quality coordination, lawn pruning, pest-control scheduling, waste sanitation & pantry care.',
-    img: '/assets/amenities/pool-and-landscaping.webp',
-    alt: 'Residential swimming pool and landscaped gardens',
+    img: '/assets/services/core-amenities.webp',
+    alt: 'Uniformed facility staff caring for landscaped poolside gardens',
   },
   {
     key: 'security',
     title: 'CCTV & Access Support',
     desc: 'Control-room CCTV observation, visitor & contractor verification, vehicle logs, and shift handovers.',
-    img: '/assets/security/operations-control-room.webp',
-    alt: 'CCTV monitoring console supporting site perimeter observation',
+    img: '/assets/services/core-qrt.webp',
+    alt: 'Two Quick Response Team officers coordinating via radio and CCTV monitors',
   },
 ];
 
@@ -1037,7 +1037,7 @@ export function HomePage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0.3 }}
                   transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
-                  className="aspect-[16/10] h-full w-full object-cover"
+                  className="aspect-[16/10] h-full w-full object-cover object-top"
                 />
               </AnimatePresence>
             </div>
@@ -1105,7 +1105,7 @@ export function HomePage() {
                       width={1152}
                       height={864}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">
@@ -1195,7 +1195,7 @@ export function HomePage() {
                       width={1152}
                       height={864}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-lg bg-[#071D39]/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-gold-400 backdrop-blur-sm">
                       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1415,12 +1415,12 @@ export function HomePage() {
             <aside className="space-y-5 lg:sticky lg:top-28 lg:col-span-5">
               <div className="overflow-hidden rounded-3xl border border-navy-900/10 bg-white shadow-lg">
                 <img
-                  src="/assets/security/operations-control-room.webp"
-                  alt="GSS operations specialist coordinating site enquiries and monitoring"
+                  src="/assets/services/core-qrt.webp"
+                  alt="Two uniformed GSS QRT officers coordinating site enquiries and monitoring"
                   width={1152}
                   height={864}
                   loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[4/3] w-full object-cover object-top"
                 />
                 <div className="space-y-4 p-6">
                   <h3 className="font-display text-xl font-bold text-navy-900">
@@ -1573,12 +1573,12 @@ export function HomePage() {
             {/* Fills space under contact card cleanly with campus image + consultation notes */}
             <div className="flex flex-1 flex-col overflow-hidden rounded-3xl border border-navy-900/10 bg-white shadow-sm">
               <img
-                src="/assets/industries/it-park-campus.webp"
-                alt="Modern Bengaluru commercial business park serviced from K R Puram"
+                src="/assets/services/core-security.webp"
+                alt="Uniformed GSS security guard at a modern Bengaluru corporate lobby"
                 width={1152}
                 height={864}
                 loading="lazy"
-                className="aspect-[16/10] w-full object-cover"
+                className="aspect-[16/10] w-full object-cover object-top"
               />
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>

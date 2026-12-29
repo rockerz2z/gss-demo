@@ -130,8 +130,8 @@ export const SERVICES: ServiceItem[] = [
       'Manned guarding, access control, visitor management, patrolling, event security and CCTV observation support designed around your site risk profile.',
     description:
       'GSS develops security plans reflecting actual site risks, layouts, operating hours and people flow. Post orders, reporting lines and staffing levels are defined before deployment after a thorough site assessment.',
-    image: '/assets/security/lobby-access-control.webp',
-    imageAlt: 'Modern corporate reception lobby with automated glass access control turnstiles',
+    image: '/assets/services/core-security.webp',
+    imageAlt: 'Indian corporate security guard checking a visitor pass beside glass turnstiles',
     iconName: 'ShieldCheck',
     highlights: [
       'Manned guarding for agreed posts and duties',
@@ -187,8 +187,8 @@ export const SERVICES: ServiceItem[] = [
       'Structured daily cleaning, washroom hygiene, common-area upkeep, deep cleaning, helpdesk coordination and supervisor inspections.',
     description:
       'GSS’s housekeeping programmes are built on site zoning, cleaning frequency, task allocation, supervision and inspection across apartments, offices, factories, hospitals, campuses, retail spaces and commercial buildings.',
-    image: '/assets/housekeeping/commercial-marble-lobby.webp',
-    imageAlt: 'Spotless modern commercial building lobby with gleaming marble floors',
+    image: '/assets/services/core-housekeeping.webp',
+    imageAlt: 'Two uniformed housekeeping staff maintaining a modern commercial marble lobby',
     iconName: 'Sparkles',
     highlights: [
       'Lobby, corridor, staircase and touchpoint cleaning',
@@ -235,8 +235,8 @@ export const SERVICES: ServiceItem[] = [
       'End-to-end estate management for apartment associations and RWAs—combining security, housekeeping, technical maintenance, helpdesk and vendor coordination.',
     description:
       'GSS aims to be a single coordination partner for apartment associations, resident welfare associations, property managers and developers. We unite facility management, security and technical support under one site-specific plan.',
-    image: '/assets/apartments/gated-community-towers.webp',
-    imageAlt: 'Modern gated residential apartment community in Bengaluru with landscaped gardens',
+    image: '/assets/services/core-apartment.webp',
+    imageAlt: 'Uniformed residential security guard at a gated Bengaluru apartment entrance',
     iconName: 'Home',
     highlights: [
       'Facility manager / estate manager as principal contact',
@@ -284,8 +284,8 @@ export const SERVICES: ServiceItem[] = [
       'Preventive care and responsive support for electrical systems, plumbing, STP operations, pumps, motors and general building maintenance.',
     description:
       'Technical maintenance programmes are structured to protect building assets and support day-to-day continuity using asset registers, maintenance calendars, work orders and service histories.',
-    image: '/assets/engineering/utility-pump-room.webp',
-    imageAlt: 'Clean organized commercial electrical switchgear and mechanical pump room',
+    image: '/assets/services/core-technical.webp',
+    imageAlt: 'Facility maintenance technician inspecting commercial switchgear and pump systems',
     iconName: 'Wrench',
     highlights: [
       'Plumbing inspections, leaks and fixture repairs',
@@ -323,8 +323,8 @@ export const SERVICES: ServiceItem[] = [
       'A coordinated response layer for eligible sites covering incident acknowledgement, site attendance under agreed terms, escalation and reporting.',
     description:
       'GSS can propose a Quick Response Team arrangement for eligible sites where the client’s risk assessment and operating plan justify a dedicated rapid-response function. Scope, staffing, equipment and escalation protocols are agreed in advance.',
-    image: '/assets/security/operations-control-room.webp',
-    imageAlt: 'Modern corporate security operations and CCTV monitoring room',
+    image: '/assets/services/core-qrt.webp',
+    imageAlt: 'Two Quick Response Team officers coordinating via radio and CCTV monitors',
     iconName: 'Radio',
     highlights: [
       'Designated response personnel and deployment model',
@@ -372,8 +372,8 @@ export const SERVICES: ServiceItem[] = [
       'Swimming pool upkeep, pest-control coordination, gardening, landscaping, waste and sanitation support, and pantry assistance.',
     description:
       'GSS prepares practical frequency charts and checklists for shared amenities and outdoor spaces, aligned to property rules, manufacturer guidance and applicable environmental and safety requirements.',
-    image: '/assets/amenities/pool-and-landscaping.webp',
-    imageAlt: 'Manicured residential swimming pool and tropical landscaped gardens',
+    image: '/assets/services/core-amenities.webp',
+    imageAlt: 'Uniformed landscaping staff caring for greenery beside a residential swimming pool',
     iconName: 'Trees',
     highlights: [
       'Swimming pool cleaning and water-quality coordination',
@@ -412,8 +412,8 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'Apartments & Gated Communities',
     summary: 'Integrated estate management, security, housekeeping, technical maintenance and amenities.',
     supportFocus: ['Estate manager coordination', 'Main-gate & visitor protocols', 'Common-area & amenity upkeep'],
-    image: '/assets/apartments/gated-community-towers.webp',
-    imageAlt: 'Modern gated residential apartment community with landscaped walkways',
+    image: '/assets/services/core-apartment.webp',
+    imageAlt: 'Uniformed residential security guard at a gated Bengaluru apartment community',
     iconName: 'Home',
   },
   {
@@ -421,8 +421,8 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'IT Parks & Corporate Offices',
     summary: 'Access control, reception security, housekeeping, helpdesk and workplace maintenance.',
     supportFocus: ['Reception & turnstile security', 'Employee & visitor access', 'Workplace hygiene & pantry'],
-    image: '/assets/industries/it-park-campus.webp',
-    imageAlt: 'Contemporary glass-facade IT park and corporate business campus',
+    image: '/assets/services/core-security.webp',
+    imageAlt: 'Corporate security guard checking visitor pass beside glass turnstiles',
     iconName: 'Building2',
   },
   {
@@ -430,8 +430,8 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'Factories & Manufacturing',
     summary: 'Industrial guarding, gate operations, housekeeping and maintenance coordination.',
     supportFocus: ['Shift-based gate guarding', 'Material & vehicle logs', 'Perimeter rounds & upkeep'],
-    image: '/assets/industries/manufacturing-gatehouse.webp',
-    imageAlt: 'Modern clean manufacturing facility with architectural security gatehouse',
+    image: '/assets/services/core-technical.webp',
+    imageAlt: 'Facility maintenance technician inspecting industrial pump and electrical systems',
     iconName: 'Factory',
   },
   {
@@ -439,8 +439,8 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'Warehouses & Logistics',
     summary: 'Vehicle and material movement records, patrols, cleaning and facility support.',
     supportFocus: ['Dock & dispatch observation', 'Entry/exit vehicle registers', 'Operational-area cleanliness'],
-    image: '/assets/industries/warehouse-logistics.webp',
-    imageAlt: 'Clean modern industrial warehouse and logistics loading yard',
+    image: '/assets/services/core-qrt.webp',
+    imageAlt: 'Quick Response Team officers coordinating via radio and CCTV monitors',
     iconName: 'Warehouse',
   },
   {
@@ -448,8 +448,8 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'Hospitals & Healthcare',
     summary: 'Visitor management, public-area hygiene and support services aligned to client protocols.',
     supportFocus: ['Sensitive access management', 'Orderly visitor guidance', 'Hygiene-focused housekeeping'],
-    image: '/assets/industries/hospital-atrium.webp',
-    imageAlt: 'Bright spotless modern hospital entrance atrium and reception',
+    image: '/assets/services/core-housekeeping.webp',
+    imageAlt: 'Two uniformed housekeeping staff maintaining a bright commercial atrium',
     iconName: 'HeartPulse',
   },
   {
@@ -457,8 +457,8 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'Schools & Educational Campuses',
     summary: 'Gate security, visitor processes, campus housekeeping and facility upkeep.',
     supportFocus: ['Supervised gate & visitor logs', 'Campus-wide cleanliness', 'Scheduled maintenance checks'],
-    image: '/assets/security/lobby-access-control.webp',
-    imageAlt: 'Secure institutional entrance lobby and visitor access area',
+    image: '/assets/hero/hero-security.webp',
+    imageAlt: 'Uniformed security officer stationed at an institutional entrance',
     iconName: 'GraduationCap',
   },
   {
@@ -466,8 +466,8 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'Retail & Commercial Complexes',
     summary: 'Customer-facing security, crowd observation, housekeeping and common-area maintenance.',
     supportFocus: ['Lobby & crowd observation', 'Parking coordination', 'Public-area presentation'],
-    image: '/assets/housekeeping/commercial-marble-lobby.webp',
-    imageAlt: 'Clean modern commercial complex atrium corridor',
+    image: '/assets/services/core-security.webp',
+    imageAlt: 'Customer-facing uniformed security guard inside a modern commercial atrium',
     iconName: 'ShoppingBag',
   },
   {
@@ -475,8 +475,8 @@ export const INDUSTRIES: IndustryItem[] = [
     title: 'Hotels & Hospitality',
     summary: 'Security, public-area cleaning and agreed back-of-house facility support.',
     supportFocus: ['Courteous guest-facing security', 'Public-area upkeep', 'Back-of-house facility support'],
-    image: '/assets/amenities/pool-and-landscaping.webp',
-    imageAlt: 'Manicured hospitality courtyard pool and outdoor grounds',
+    image: '/assets/services/core-amenities.webp',
+    imageAlt: 'Uniformed facility staff tending landscaped poolside hospitality grounds',
     iconName: 'Hotel',
   },
 ];
