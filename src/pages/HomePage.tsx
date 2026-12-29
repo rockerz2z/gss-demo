@@ -58,8 +58,8 @@ const SERVICE_CARDS = [
     title: 'Security Guard Services',
     shortLabel: 'Security Guards',
     desc: 'Manned guarding, reception & lobby security, gate access control, visitor logs, perimeter patrols, event support, and CCTV observation.',
-    img: '/assets/security/lobby-access-control.webp',
-    alt: 'Corporate building lobby with automated access control turnstiles',
+    img: '/assets/services/core-security.webp',
+    alt: 'Indian corporate security guard checking a visitor pass beside glass access-control turnstiles',
     icon: ShieldCheck,
   },
   {
@@ -67,8 +67,8 @@ const SERVICE_CARDS = [
     title: 'Apartment & Facility Mgmt',
     shortLabel: 'Apartment Mgmt',
     desc: 'Single-point coordination uniting estate managers, security, housekeeping, technical upkeep, vendor follow-up, and resident helpdesk.',
-    img: '/assets/apartments/gated-community-towers.webp',
-    alt: 'Modern gated residential apartment community with landscaped walkways',
+    img: '/assets/services/core-apartment.webp',
+    alt: 'Uniformed residential security guard stationed at a gated Bengaluru apartment entrance with boom barrier',
     icon: Building2,
   },
   {
@@ -76,8 +76,8 @@ const SERVICE_CARDS = [
     title: 'Housekeeping Services',
     shortLabel: 'Housekeeping',
     desc: 'Zoned cleaning schedules, lobby & washroom hygiene, deep cleaning, waste-point upkeep, area-wise checklists, and supervisor audits.',
-    img: '/assets/housekeeping/commercial-marble-lobby.webp',
-    alt: 'Polished marble commercial lobby maintained by housekeeping staff',
+    img: '/assets/services/core-housekeeping.webp',
+    alt: 'Two uniformed housekeeping staff cleaning elevator doors with a trolley inside a marble commercial lobby',
     icon: Sparkles,
   },
   {
@@ -85,8 +85,8 @@ const SERVICE_CARDS = [
     title: 'Technical & Engineering',
     shortLabel: 'Technical & STP',
     desc: 'Preventive & responsive electrical, plumbing, STP operations support, pumps, motors, and general building maintenance by competent staff.',
-    img: '/assets/engineering/utility-pump-room.webp',
-    alt: 'Clean electrical switchgear and water pump utility plant room',
+    img: '/assets/services/core-technical.webp',
+    alt: 'Facility maintenance technician with safety helmet checking pressure gauges beside switchgear panels',
     icon: Wrench,
   },
   {
@@ -94,8 +94,8 @@ const SERVICE_CARDS = [
     title: 'Quick Response Team (QRT)',
     shortLabel: 'QRT Support',
     desc: 'Incident alert acknowledgement, site attendance per agreed terms, initial assessment, emergency-service liaison, and incident reporting.',
-    img: '/assets/security/operations-control-room.webp',
-    alt: 'Security operations specialist monitoring commercial CCTV feeds',
+    img: '/assets/services/core-qrt.webp',
+    alt: 'Two Quick Response Team security officers coordinating via radio and CCTV monitors in operations room',
     icon: Radio,
   },
   {
@@ -103,8 +103,8 @@ const SERVICE_CARDS = [
     title: 'Amenities & Outdoor Care',
     shortLabel: 'Amenities Care',
     desc: 'Swimming pool maintenance, pest-control coordination, gardening & landscaping, waste sanitation support, and pantry hospitality.',
-    img: '/assets/amenities/pool-and-landscaping.webp',
-    alt: 'Clean residential swimming pool surrounded by maintained landscaping',
+    img: '/assets/services/core-amenities.webp',
+    alt: 'Uniformed facility landscaping staff trimming shrubs beside a residential swimming pool',
     icon: Trees,
   },
 ];
@@ -735,14 +735,14 @@ export function HomePage() {
                   key={card.key}
                   className="group flex flex-col overflow-hidden rounded-3xl border border-navy-900/10 bg-white shadow-[0_10px_32px_-8px_rgba(7,29,57,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_46px_-12px_rgba(7,29,57,0.16)]"
                 >
-                  <div className="h-52 overflow-hidden bg-navy-900">
+                  <div className="h-56 overflow-hidden bg-navy-900">
                     <img
                       src={card.img}
                       alt={card.alt}
                       width={1152}
                       height={864}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex flex-1 flex-col justify-between px-6 pb-6">
