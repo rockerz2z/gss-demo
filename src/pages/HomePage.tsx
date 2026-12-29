@@ -602,14 +602,15 @@ export function HomePage() {
       {/* 2. FLOATING QUICK SERVICE FINDER BAR WITH 1st/2nd-LETTER LOCATION AUTOCOMPLETE */}
       <section aria-label="Quick Site Assessment Finder" className="relative z-20 -mt-8 px-4 sm:-mt-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl rounded-2xl border border-navy-900/10 bg-white p-4 shadow-[0_24px_56px_-12px_rgba(7,29,57,0.16)] sm:p-5">
-          <form onSubmit={handleQuickFinder} className="grid grid-cols-1 items-center gap-3.5 md:grid-cols-12">
+          <form onSubmit={handleQuickFinder} className="grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-12">
             <LocationAutocomplete
               id="qf-location"
               label="Location"
               value={qfLocation}
               onChange={setQfLocation}
-              placeholder="Type area (e.g., KR, Wh...)"
+              placeholder="District, area or PIN..."
               variant="finder"
+              className="md:col-span-4"
             />
 
             <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-surface-bg px-3.5 py-2.5 focus-within:border-brand-blue focus-within:ring-2 focus-within:ring-brand-blue/20 md:col-span-3">
@@ -635,7 +636,7 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-surface-bg px-3.5 py-2.5 focus-within:border-brand-blue focus-within:ring-2 focus-within:ring-brand-blue/20 md:col-span-4">
+            <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-surface-bg px-3.5 py-2.5 focus-within:border-brand-blue focus-within:ring-2 focus-within:ring-brand-blue/20 md:col-span-3">
               <ShieldCheck className="h-5 w-5 shrink-0 text-brand-blue" aria-hidden="true" />
               <div className="w-full min-w-0">
                 <label htmlFor="qf-service" className="block text-[11px] font-bold uppercase tracking-wider text-ink-500">

@@ -9,6 +9,7 @@ interface LocationAutocompleteProps {
   onChange: (val: string) => void;
   placeholder?: string;
   variant?: 'finder' | 'form';
+  className?: string;
 }
 
 interface Suggestion {
@@ -41,8 +42,9 @@ export function LocationAutocomplete({
   label = 'Location',
   value,
   onChange,
-  placeholder = 'Type district, area or 6-digit PIN...',
+  placeholder = 'District, area or 6-digit PIN...',
   variant = 'finder',
+  className = '',
 }: LocationAutocompleteProps) {
   const [open, setOpen] = useState(false);
   const [highlightIdx, setHighlightIdx] = useState(0);
@@ -195,7 +197,7 @@ export function LocationAutocomplete({
   const dropdownList = open && (combined.length > 0 || searching) && (
     <ul
       role="listbox"
-      className={`absolute inset-x-0 top-full z-40 max-h-72 overflow-y-auto rounded-xl border border-navy-900/15 bg-white py-1.5 shadow-2xl ${
+      className={`absolute left-0 top-full z-50 max-h-72 w-full min-w-[280px] overflow-y-auto rounded-xl border border-navy-900/15 bg-white py-1.5 shadow-2xl sm:min-w-[340px] ${
         variant === 'finder' ? 'mt-2' : 'mt-1.5'
       }`}
     >
@@ -248,7 +250,7 @@ export function LocationAutocomplete({
 
   if (variant === 'form') {
     return (
-      <div ref={wrapRef} className="relative">
+      <div ref={wrapRef} className={`relative ${className}`}>
         <label htmlFor={id} className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy-900">
           {label}
         </label>
@@ -275,30 +277,36 @@ export function LocationAutocomplete({
   }
 
   return (
-    <div ref={wrapRef} className="relative rounded-xl border border-slate-200 bg-white px-4 py-2.5 transition-colors focus-within:border-brand-blue">
-      <label
-        htmlFor={id}
-        className="block text-[10px] font-bold uppercase tracking-[0.14em] text-ink-400"
-      >
-        {label}
-      </label>
-      <input
-        id={id}
-        type="text"
-        role="combobox"
-        aria-expanded={open}
-        aria-autocomplete="list"
-        value={value}
-        onFocus={() => setOpen(true)}
-        onChange={(e) => {
-          onChange(e.target.value);
-          setOpen(true);
-        }}
-        onKeyDown={handleKeyDown}
-        placeholder={placeholder}
-        autoComplete="off"
-        className="mt-0.5 w-full bg-transparent text-sm font-semibold text-navy-900 outline-none placeholder:font-normal placeholder:text-ink-400"
-      />
+    <div
+      ref={wrapRef}
+      className={`relative flex items-center gap-3 rounded-xl border border-slate-200 bg-surface-bg px-3.5 py-2.5 transition-colors focus-within:border-brand-blue focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-blue/20 ${className}`}
+    >
+      <MapPin className="h-5 w-5 shrink-0 text-brand-blue" aria-hidden="true" />
+      <div className="w-full min-w-0">
+        <label
+          htmlFor={id}
+          className="block text-[11px] font-bold uppercase tracking-wider text-ink-500"
+        >
+          {label}
+        </label>
+        <input
+          id={id}
+          type="text"
+          role="combobox"
+          aria-expanded={open}
+          aria-autocomplete="list"
+          value={value}
+          onFocus={() => setOpen(true)}
+          onChange={(e) => {
+            onChange(e.target.value);
+            setOpen(true);
+          }}
+          onKeyDown={handleKeyDown}
+          placeholder={placeholder}
+          autoComplete="off"
+          className="w-full truncate bg-transparent text-sm font-semibold text-navy-900 outline-none placeholder:font-normal placeholder:text-ink-400 sm:text-base"
+        />
+      </div>
       {dropdownList}
     </div>
   );
