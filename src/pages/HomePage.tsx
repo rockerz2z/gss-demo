@@ -36,7 +36,6 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { COMPANY, FAQS, QRT_STEPS, WORKING_PROCESS } from '../data/gssData';
 import { SeoHead } from '../components/ui/SeoHead';
 import { LocationAutocomplete } from '../components/home/LocationAutocomplete';
@@ -718,13 +717,13 @@ export function HomePage() {
                 Our Core Services
               </h2>
             </div>
-            <Link
-              to="/services"
+            <a
+              href="#contact"
               className="inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:text-navy-900 sm:text-base"
             >
-              <span>Full Services Page</span>
+              <span>Request a Custom Quote</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -981,13 +980,18 @@ export function HomePage() {
                 Complete Care for Better-Managed Communities.
               </h2>
             </div>
-            <Link
-              to="/services/apartment-facility-management"
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                setProperty('Apartment / Gated Community');
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+              }}
               className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-navy-900"
             >
-              <span>Full Apartment Guide</span>
+              <span>Request RWA Proposal</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </a>
           </div>
 
           {/* Interactive Tab Switcher */}
@@ -1211,17 +1215,11 @@ export function HomePage() {
                           setProperty(ind.title.split('&')[0].trim());
                           document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-navy-900 px-3 text-xs font-bold text-white transition-colors hover:bg-brand-blue"
+                        className="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl bg-navy-900 px-3 text-xs font-bold text-white transition-colors hover:bg-brand-blue"
                       >
                         <span>Request Quote</span>
                         <ArrowUpRight className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
                       </button>
-                      <Link
-                        to="/industries"
-                        className="inline-flex min-h-[38px] items-center justify-center rounded-xl border border-navy-900/15 px-3 text-xs font-bold text-navy-900 hover:bg-brand-blue-soft"
-                      >
-                        Details
-                      </Link>
                     </div>
                   </div>
                 </article>

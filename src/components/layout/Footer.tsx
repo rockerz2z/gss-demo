@@ -1,6 +1,14 @@
-import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ArrowUpRight, Globe, ShieldCheck } from 'lucide-react';
 import { COMPANY, SERVICES } from '../../data/gssData';
+
+const SERVICE_SECTION_MAP: Record<string, string> = {
+  security: '#services',
+  facility: '#solutions',
+  apartment: '#apartment-management',
+  technical: '#solutions',
+  qrt: '#qrt',
+  amenities: '#solutions',
+};
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -8,17 +16,14 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#041226] text-white">
       {/* Crisp gold accent hairline */}
-      <div
-        aria-hidden="true"
-        className="h-[2px] w-full bg-gold-500"
-      />
+      <div aria-hidden="true" className="h-[2px] w-full bg-gold-500" />
 
       <div className="site-container pt-14 pb-10">
         {/* Top Brand Statement Strip */}
         <div className="flex flex-col items-start justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
           <div className="flex items-center gap-4">
-            <Link
-              to="/"
+            <a
+              href="#home"
               aria-label={`${COMPANY.name} Home`}
               className="inline-flex rounded-xl bg-white px-3.5 py-2 shadow-lg"
             >
@@ -30,7 +35,7 @@ export function Footer() {
                 loading="lazy"
                 className="h-11 w-auto object-contain sm:h-12"
               />
-            </Link>
+            </a>
             <div className="hidden sm:block">
               <p className="font-display text-sm font-bold tracking-[0.14em] text-gold-400">
                 {COMPANY.secondaryTagline}
@@ -75,16 +80,17 @@ export function Footer() {
 
           <div className="lg:col-span-2">
             <h2 className="mb-4 font-display text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
-              Company
+              Sections
             </h2>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><Link to="/" className="hover:text-white">Home</Link></li>
-              <li><Link to="/about" className="hover:text-white">About Us</Link></li>
-              <li><Link to="/services" className="hover:text-white">All Services</Link></li>
-              <li><Link to="/industries" className="hover:text-white">Industries</Link></li>
-              <li><Link to="/why-gss" className="hover:text-white">Why GSS</Link></li>
-              <li><Link to="/quality-compliance" className="hover:text-white">Quality &amp; Compliance</Link></li>
-              <li><Link to="/contact" className="hover:text-white">Contact Us</Link></li>
+              <li><a href="#home" className="hover:text-white">Home</a></li>
+              <li><a href="#services" className="hover:text-white">Our Services</a></li>
+              <li><a href="#why-gss" className="hover:text-white">Why Choose GSS</a></li>
+              <li><a href="#qrt" className="hover:text-white">QRT Protocol</a></li>
+              <li><a href="#industries" className="hover:text-white">Industries</a></li>
+              <li><a href="#compliance" className="hover:text-white">Compliance</a></li>
+              <li><a href="#faq" className="hover:text-white">FAQ</a></li>
+              <li><a href="#contact" className="hover:text-white">Contact Us</a></li>
             </ul>
           </div>
 
@@ -95,9 +101,9 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-slate-300">
               {SERVICES.map((srv) => (
                 <li key={srv.id}>
-                  <Link to={srv.path} className="hover:text-white">
+                  <a href={SERVICE_SECTION_MAP[srv.id] ?? '#services'} className="hover:text-white">
                     {srv.shortTitle}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -122,11 +128,17 @@ export function Footer() {
                 </a>
               </div>
             </div>
-            <a href={COMPANY.phoneHref} className="flex items-center gap-2.5 font-bold text-white hover:text-gold-400">
+            <a
+              href={COMPANY.phoneHref}
+              className="flex items-center gap-2.5 font-bold text-white hover:text-gold-400"
+            >
               <Phone className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
               <span>{COMPANY.phoneDisplay}</span>
             </a>
-            <a href={COMPANY.emailHref} className="flex items-center gap-2.5 break-all hover:text-gold-400">
+            <a
+              href={COMPANY.emailHref}
+              className="flex items-center gap-2.5 break-all hover:text-gold-400"
+            >
               <Mail className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
               <span>{COMPANY.email}</span>
             </a>
@@ -139,10 +151,9 @@ export function Footer() {
 
         <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>&copy; {year} {COMPANY.name}. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <Link to="/privacy-policy" className="hover:text-white">Privacy Policy</Link>
-            <Link to="/terms-and-conditions" className="hover:text-white">Terms &amp; Conditions</Link>
-          </div>
+          <a href="#home" className="font-semibold text-gold-400 hover:text-gold-300">
+            Back to top &uarr;
+          </a>
         </div>
       </div>
     </footer>

@@ -8,13 +8,14 @@
 - Email: gss.security18@gmail.com
 - Tagline: Your Safety, Our Priority. | Secure • Manage • Excel
 
-## Core Services
-- [Security Services](https://www.gsssecurityindia.com/services/security-services): Unarmed manned guarding (armed only where legally permitted with required licences), reception and gate access control, visitor/contractor logs, patrolling, event security, and CCTV observation support.
-- [Quick Response Team (QRT)](https://www.gsssecurityindia.com/services/quick-response-team): Coordinated response layer for eligible sites covering alert acknowledgement, attendance per agreed terms, scene observation, emergency-service liaison, and incident reporting. Not a substitute for statutory emergency services; no guaranteed response times implied.
-- [Apartment & Facility Management](https://www.gsssecurityindia.com/services/apartment-facility-management): Single-point coordination for RWAs and associations covering estate manager, security, housekeeping, plumbing, electrical, STP monitoring, pool care, pest control, landscaping, and resident helpdesk.
-- [Housekeeping Services](https://www.gsssecurityindia.com/services/housekeeping-services): Zoned daily cleaning, washroom hygiene, deep cleaning, waste-point upkeep, checklists, safe chemical practices, and supervisor inspections.
-- [Technical & Engineering Services](https://www.gsssecurityindia.com/services/technical-engineering-services): Plumbing, electrical checks, STP operations support, pumps, motors, minor building maintenance, and preventive maintenance planning by suitably competent personnel.
-- [Amenities & Outdoor Services](https://www.gsssecurityindia.com/services/amenities-outdoor-services): Swimming pool maintenance coordination, pest-control coordination, gardening and landscaping, waste sanitation support, and pantry assistance.
+## Core Sections
+- [Services](https://www.gsssecurityindia.com/#services): Unarmed manned guarding (armed only where legally permitted with required licences), reception and gate access control, visitor/contractor logs, patrolling, event security, and CCTV observation support.
+- [Quick Response Team (QRT)](https://www.gsssecurityindia.com/#qrt): Coordinated response layer for eligible sites covering alert acknowledgement, attendance per agreed terms, scene observation, emergency-service liaison, and incident reporting. Not a substitute for statutory emergency services; no guaranteed response times implied.
+- [Apartment & Facility Management](https://www.gsssecurityindia.com/#apartment-management): Single-point coordination for RWAs and associations covering estate manager, security, housekeeping, plumbing, electrical, STP monitoring, pool care, pest control, landscaping, and resident helpdesk.
+- [Solutions](https://www.gsssecurityindia.com/#solutions): Housekeeping, technical & engineering support, and amenities & outdoor services.
+- [Industries](https://www.gsssecurityindia.com/#industries): Residential communities, IT parks, manufacturing, warehouses, hospitals, schools, retail, and hospitality.
+- [Compliance](https://www.gsssecurityindia.com/#compliance): Responsible operations, mobilisation process, and transparent compliance representation.
+- [Contact](https://www.gsssecurityindia.com/#contact): Request a site assessment across Bengaluru and India.
 
 ## Service Reach & Transparency
-GSS is based in Bengaluru, Karnataka and is positioned to expand from Karnataka towards South India and additional locations subject to applicable approvals and operational readiness. All licences, registrations, insurance cover, staffing levels, and commercial terms are confirmed assignment by assignment in a site-specific proposal and executed service agreement.
+GSS is based in Bengaluru, Karnataka and is positioned to develop its service presence from Karnataka towards South India and additional locations subject to applicable approvals and operational readiness. All licences, registrations, insurance cover, staffing levels, and commercial terms are confirmed assignment by assignment in a site-specific proposal and executed service agreement.

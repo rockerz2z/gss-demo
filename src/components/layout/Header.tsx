@@ -1,30 +1,32 @@
 import { useEffect, useState, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X, Phone, ArrowRight } from 'lucide-react';
 import { COMPANY, SERVICES } from '../../data/gssData';
 import { ServiceIcon } from '../ui/ServiceIcon';
 
+const SERVICE_SECTION_MAP: Record<string, string> = {
+  security: '#services',
+  facility: '#solutions',
+  apartment: '#apartment-management',
+  technical: '#solutions',
+  qrt: '#qrt',
+  amenities: '#solutions',
+};
+
 const NAV_ITEMS = [
-  { label: 'Home', to: '/' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Services', to: '/services', hasDropdown: true },
-  { label: 'Industries', to: '/industries' },
-  { label: 'Compliance', to: '/quality-compliance' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Home', href: '#home' },
+  { label: 'Services', href: '#services', hasDropdown: true },
+  { label: 'Why GSS', href: '#why-gss' },
+  { label: 'Industries', href: '#industries' },
+  { label: 'Compliance', href: '#compliance' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export function Header() {
-  const { pathname } = useLocation();
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const megaRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setMegaOpen(false);
-    setMobileOpen(false);
-    setMobileServicesOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -53,8 +55,18 @@ export function Header() {
     };
   }, [mobileOpen]);
 
-  const isActive = (to: string) =>
-    to === '/' ? pathname === '/' || pathname === '/index.html' : pathname.startsWith(to);
+  const jumpTo = (href: string) => {
+    setMegaOpen(false);
+    setMobileOpen(false);
+    setMobileServicesOpen(false);
+    const id = href.replace('#', '');
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <>
@@ -68,8 +80,12 @@ export function Header() {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#041226]/95 shadow-lg shadow-[#041226]/30 backdrop-blur-lg">
         <div className="site-container flex h-[72px] items-center justify-between gap-3 sm:h-[82px]">
           {/* Official GSS Logo */}
-          <Link
-            to="/"
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              jumpTo('#home');
+            }}
             aria-label={`${COMPANY.name} Home`}
             className="flex shrink-0 items-center rounded-xl bg-white/95 px-2.5 py-1.5 shadow-sm ring-1 ring-white/25 transition-opacity hover:opacity-95"
           >
@@ -80,12 +96,11 @@ export function Header() {
               height={151}
               className="h-9 w-auto object-contain sm:h-11"
             />
-          </Link>
+          </a>
 
-          {/* Desktop Navigation — Direct Route Links */}
+          {/* Desktop Navigation — Single-Page Smooth Section Links */}
           <nav aria-label="Main Navigation" className="hidden items-center gap-1 lg:flex">
             {NAV_ITEMS.map((item) => {
-              const active = isActive(item.to);
               if (item.hasDropdown) {
                 return (
                   <div
@@ -101,7 +116,7 @@ export function Header() {
                       aria-haspopup="true"
                       onClick={() => setMegaOpen((prev) => !prev)}
                       className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/5 ${
-                        active || megaOpen ? 'text-gold-400' : 'text-slate-200 hover:text-gold-400'
+                        megaOpen ? 'text-gold-400' : 'text-slate-200 hover:text-gold-400'
                       }`}
                     >
                       <span>{item.label}</span>
@@ -118,40 +133,60 @@ export function Header() {
                             <span className="text-xs font-bold uppercase tracking-wider text-brand-blue">
                               GSS Integrated Services
                             </span>
-                            <Link
-                              to="/services"
+                            <a
+                              href="#services"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                jumpTo('#services');
+                              }}
                               className="inline-flex items-center gap-1 text-xs font-bold text-navy-900 hover:text-brand-blue"
                             >
-                              <span>View All Services</span>
+                              <span>Jump to Services</span>
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                            </Link>
+                            </a>
                           </div>
                           <div className="grid grid-cols-2 gap-2">
-                            {SERVICES.map((srv) => (
-                              <Link
-                                key={srv.id}
-                                to={srv.path}
-                                className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-brand-blue-soft"
-                              >
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400">
-                                  <ServiceIcon name={srv.iconName} className="h-5 w-5" />
-                                </span>
-                                <span>
-                                  <span className="block font-display text-sm font-bold text-navy-900">
-                                    {srv.shortTitle}
+                            {SERVICES.map((srv) => {
+                              const target = SERVICE_SECTION_MAP[srv.id] ?? '#services';
+                              return (
+                                <a
+                                  key={srv.id}
+                                  href={target}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    jumpTo(target);
+                                  }}
+                                  className="flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-brand-blue-soft"
+                                >
+                                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400">
+                                    <ServiceIcon name={srv.iconName} className="h-5 w-5" />
                                   </span>
-                                  <span className="block text-xs text-ink-500">{srv.tagline}</span>
-                                </span>
-                              </Link>
-                            ))}
+                                  <span>
+                                    <span className="block font-display text-sm font-bold text-navy-900">
+                                      {srv.shortTitle}
+                                    </span>
+                                    <span className="block text-xs text-ink-500">
+                                      {srv.tagline}
+                                    </span>
+                                  </span>
+                                </a>
+                              );
+                            })}
                           </div>
                           <div className="mt-3 flex items-center justify-between rounded-xl bg-[#071D39] px-4 py-2.5 text-xs text-white">
                             <span className="font-medium text-slate-200">
-                              Looking for our operating principles &amp; accountability model?
+                              Need a tailored staffing &amp; site assessment plan?
                             </span>
-                            <Link to="/why-gss" className="shrink-0 font-bold text-gold-400 hover:underline">
-                              Why GSS &rarr;
-                            </Link>
+                            <a
+                              href="#contact"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                jumpTo('#contact');
+                              }}
+                              className="shrink-0 font-bold text-gold-400 hover:underline"
+                            >
+                              Request Quote &rarr;
+                            </a>
                           </div>
                         </div>
                       </div>
@@ -161,21 +196,17 @@ export function Header() {
               }
 
               return (
-                <Link
+                <a
                   key={item.label}
-                  to={item.to}
-                  className={`relative rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors hover:bg-white/5 ${
-                    active ? 'text-gold-400' : 'text-slate-200 hover:text-gold-400'
-                  }`}
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    jumpTo(item.href);
+                  }}
+                  className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/5 hover:text-gold-400"
                 >
                   {item.label}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-3.5 bottom-1.5 h-[2px] rounded-full bg-gold-500"
-                    />
-                  )}
-                </Link>
+                </a>
               );
             })}
           </nav>
@@ -189,13 +220,17 @@ export function Header() {
               <Phone className="h-4 w-4 text-gold-500" aria-hidden="true" />
               <span>{COMPANY.phoneDisplay}</span>
             </a>
-            <Link
-              to="/contact"
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                jumpTo('#contact');
+              }}
               className="hidden min-h-[44px] items-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 text-sm font-bold text-navy-950 shadow-md transition-colors hover:bg-gold-400 sm:inline-flex"
             >
               <span>Get Free Assessment</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </a>
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
@@ -218,20 +253,16 @@ export function Header() {
             aria-label="Mobile Navigation"
             className="max-h-[calc(100svh-72px)] space-y-1 overflow-y-auto border-t border-white/10 bg-[#071D39] px-5 pt-4 pb-8 shadow-2xl lg:hidden"
           >
-            <Link
-              to="/"
-              onClick={() => setMobileOpen(false)}
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                jumpTo('#home');
+              }}
               className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
             >
               Home
-            </Link>
-            <Link
-              to="/about"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
-            >
-              About Us
-            </Link>
+            </a>
             <div>
               <button
                 type="button"
@@ -248,63 +279,68 @@ export function Header() {
               </button>
               {mobileServicesOpen && (
                 <div className="space-y-1 pb-2 pl-4">
-                  <Link
-                    to="/services"
-                    onClick={() => setMobileOpen(false)}
+                  <a
+                    href="#services"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      jumpTo('#services');
+                    }}
                     className="flex min-h-[42px] items-center rounded-lg px-3 text-sm font-bold text-gold-400 hover:bg-white/10"
                   >
-                    All Services Overview
-                  </Link>
-                  {SERVICES.map((srv) => (
-                    <Link
-                      key={srv.id}
-                      to={srv.path}
-                      onClick={() => setMobileOpen(false)}
-                      className="flex min-h-[42px] items-center gap-2.5 rounded-lg px-3 text-sm text-slate-200 hover:bg-white/10"
-                    >
-                      <ServiceIcon name={srv.iconName} className="h-4 w-4 text-gold-400" />
-                      <span>{srv.shortTitle}</span>
-                    </Link>
-                  ))}
+                    All Core Services
+                  </a>
+                  {SERVICES.map((srv) => {
+                    const target = SERVICE_SECTION_MAP[srv.id] ?? '#services';
+                    return (
+                      <a
+                        key={srv.id}
+                        href={target}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          jumpTo(target);
+                        }}
+                        className="flex min-h-[42px] items-center gap-2.5 rounded-lg px-3 text-sm text-slate-200 hover:bg-white/10"
+                      >
+                        <ServiceIcon name={srv.iconName} className="h-4 w-4 text-gold-400" />
+                        <span>{srv.shortTitle}</span>
+                      </a>
+                    );
+                  })}
                 </div>
               )}
             </div>
-            <Link
-              to="/industries"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
-            >
-              Industries We Serve
-            </Link>
-            <Link
-              to="/why-gss"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
-            >
-              Why Choose GSS
-            </Link>
-            <Link
-              to="/quality-compliance"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
-            >
-              Quality &amp; Compliance
-            </Link>
-            <Link
-              to="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
-            >
-              Contact Us
-            </Link>
+            {[
+              { label: 'Why Choose GSS', href: '#why-gss' },
+              { label: 'Quick Response Team', href: '#qrt' },
+              { label: 'Apartment Management', href: '#apartment-management' },
+              { label: 'Industries We Serve', href: '#industries' },
+              { label: 'Quality & Compliance', href: '#compliance' },
+              { label: 'FAQ', href: '#faq' },
+              { label: 'Contact Us', href: '#contact' },
+            ].map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  jumpTo(link.href);
+                }}
+                className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-bold text-slate-100 hover:bg-white/10"
+              >
+                {link.label}
+              </a>
+            ))}
             <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2">
-              <Link
-                to="/contact"
-                onClick={() => setMobileOpen(false)}
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  jumpTo('#contact');
+                }}
                 className="flex min-h-[48px] items-center justify-center rounded-xl bg-gold-500 px-4 text-sm font-bold text-navy-950"
               >
                 Request Site Assessment
-              </Link>
+              </a>
               <a
                 href={COMPANY.phoneHref}
                 className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-bold text-white"
