@@ -39,7 +39,7 @@ export function CTASection() {
           </p>
 
           <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-            <PrimaryButton href="#contact">Request a Site Assessment</PrimaryButton>
+            <PrimaryButton to="/contact">Request a Site Assessment</PrimaryButton>
             <SecondaryButton
               href={COMPANY.phoneHref}
               variant="dark"
