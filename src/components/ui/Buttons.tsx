@@ -162,9 +162,9 @@ const ACTION_VARIANT_STYLES: Record<
 > = {
   card: {
     wrapper:
-      'border border-navy-900/12 bg-brand-blue-soft/70 text-navy-900 hover:border-navy-900 hover:bg-navy-900 hover:text-white hover:shadow-md',
+      'border border-navy-900 bg-navy-900 text-white shadow-sm hover:border-brand-blue hover:bg-brand-blue hover:shadow-md',
     badge:
-      'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950',
+      'bg-gold-500 text-navy-950 group-hover:bg-white group-hover:text-navy-900',
   },
   accent: {
     wrapper:
@@ -174,13 +174,13 @@ const ACTION_VARIANT_STYLES: Record<
   },
   outline: {
     wrapper:
-      'border border-navy-900/20 bg-white text-navy-900 shadow-xs hover:border-navy-900 hover:bg-navy-900 hover:text-white hover:shadow-sm',
+      'border border-navy-900 bg-navy-900 text-white shadow-sm hover:border-brand-blue hover:bg-brand-blue hover:shadow-md',
     badge:
-      'bg-brand-blue-soft text-brand-blue group-hover:bg-gold-500 group-hover:text-navy-950',
+      'bg-gold-500 text-navy-950 group-hover:bg-white group-hover:text-navy-900',
   },
   gold: {
     wrapper:
-      'border border-gold-500 bg-gold-500 text-navy-950 shadow-sm hover:border-gold-400 hover:bg-gold-400',
+      'border border-gold-500 bg-gold-500 text-navy-950 shadow-sm hover:border-gold-400 hover:bg-gold-400 hover:shadow-md',
     badge:
       'bg-navy-950 text-gold-400 group-hover:bg-navy-900',
   },
@@ -203,24 +203,24 @@ export function ActionButton({
   const styles = ACTION_VARIANT_STYLES[variant];
   const sizeClasses =
     size === 'sm'
-      ? 'min-h-[38px] gap-2.5 py-1 pl-3.5 pr-1 text-xs sm:text-[13px]'
+      ? 'min-h-[38px] gap-2.5 py-1 pl-4 pr-1 text-xs sm:text-[13px]'
       : 'min-h-[44px] gap-3 py-1.5 pl-5 pr-1.5 text-sm';
-  const badgeSizeClasses = size === 'sm' ? 'h-6 w-6' : 'h-8 w-8';
+  const badgeSizeClasses = size === 'sm' ? 'h-7 w-7' : 'h-8 w-8';
   const iconSizeClasses = size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4';
 
   const baseClasses = `group inline-flex shrink-0 items-center ${
     fullWidth ? 'w-full justify-between' : 'w-fit justify-center'
-  } whitespace-nowrap rounded-full font-bold tracking-[0.01em] transition-all duration-200 active:scale-[0.98] ${sizeClasses} ${styles.wrapper} ${className}`;
+  } whitespace-nowrap rounded-full font-bold leading-none tracking-[0.01em] transition-all duration-200 active:scale-[0.98] ${sizeClasses} ${styles.wrapper} ${className}`;
 
   const content = (
     <>
-      <span>{children}</span>
+      <span className="inline-flex items-center leading-none">{children}</span>
       <span
         className={`flex shrink-0 items-center justify-center rounded-full transition-all duration-200 ${badgeSizeClasses} ${styles.badge}`}
         aria-hidden="true"
       >
         {icon !== undefined ? (
-          <span className="transition-transform duration-200 group-hover:translate-x-0.5">
+          <span className="inline-flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
             {icon}
           </span>
         ) : (

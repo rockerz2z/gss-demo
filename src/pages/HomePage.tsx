@@ -593,9 +593,9 @@ export function HomePage() {
 
         <div className="site-container relative z-10 grid items-end gap-8 pt-4 lg:grid-cols-12 lg:items-center">
           <div className="space-y-5 pb-8 lg:col-span-7 lg:pb-24">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-gold-500" aria-hidden="true" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-400 sm:text-xs">
+            <div className="inline-flex items-start gap-2.5 rounded-2xl border border-white/15 bg-white/10 px-4 py-1.5 backdrop-blur-md sm:items-center sm:rounded-full">
+              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold-500 sm:mt-0" aria-hidden="true" />
+              <span className="text-[11px] font-bold uppercase leading-snug tracking-[0.16em] text-gold-400 sm:text-xs">
                 GSS Security &amp; Facility Management &bull; Bengaluru
               </span>
             </div>
@@ -652,7 +652,7 @@ export function HomePage() {
       {/* 2. FLOATING QUICK SERVICE FINDER BAR WITH 1st/2nd-LETTER LOCATION AUTOCOMPLETE */}
       <section aria-label="Quick Site Assessment Finder" className="relative z-20 -mt-8 px-4 sm:-mt-10 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl rounded-2xl border border-navy-900/10 bg-white p-4 shadow-[0_24px_56px_-12px_rgba(7,29,57,0.16)] sm:p-5">
-          <form onSubmit={handleQuickFinder} className="grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-12">
+          <form onSubmit={handleQuickFinder} className="grid grid-cols-1 items-stretch gap-3.5 md:grid-cols-2 lg:grid-cols-12">
             <LocationAutocomplete
               id="qf-location"
               label="Location"
@@ -660,10 +660,10 @@ export function HomePage() {
               onChange={setQfLocation}
               placeholder="District, area or PIN..."
               variant="finder"
-              className="md:col-span-4"
+              className="lg:col-span-4"
             />
 
-            <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-surface-bg px-3.5 py-2.5 focus-within:border-brand-blue focus-within:ring-2 focus-within:ring-brand-blue/20 md:col-span-3">
+            <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-surface-bg px-3.5 py-2.5 focus-within:border-brand-blue focus-within:ring-2 focus-within:ring-brand-blue/20 lg:col-span-3">
               <Building2 className="h-5 w-5 shrink-0 text-brand-blue" aria-hidden="true" />
               <div className="w-full min-w-0">
                 <label htmlFor="qf-property" className="block text-[11px] font-bold uppercase tracking-wider text-ink-500">
@@ -686,7 +686,7 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-surface-bg px-3.5 py-2.5 focus-within:border-brand-blue focus-within:ring-2 focus-within:ring-brand-blue/20 md:col-span-3">
+            <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-surface-bg px-3.5 py-2.5 focus-within:border-brand-blue focus-within:ring-2 focus-within:ring-brand-blue/20 lg:col-span-3">
               <ShieldCheck className="h-5 w-5 shrink-0 text-brand-blue" aria-hidden="true" />
               <div className="w-full min-w-0">
                 <label htmlFor="qf-service" className="block text-[11px] font-bold uppercase tracking-wider text-ink-500">
@@ -707,10 +707,15 @@ export function HomePage() {
 
             <button
               type="submit"
-              className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 text-sm font-bold text-white shadow-md transition-colors hover:bg-brand-blue md:col-span-2 sm:text-base"
+              className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-navy-900 px-3.5 text-sm font-bold leading-none text-white shadow-md transition-colors hover:bg-brand-blue lg:col-span-2 xl:px-4"
             >
               <span>Start Plan</span>
-              <ArrowRight className="h-4 w-4 text-gold-400" aria-hidden="true" />
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold-500 text-navy-950 transition-colors group-hover:bg-white group-hover:text-navy-900"
+              >
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
             </button>
           </form>
         </div>
@@ -719,7 +724,7 @@ export function HomePage() {
       {/* 3. POPULAR SOLUTIONS — SOLID NAVY ICON TILE BY DEFAULT (MATCHES UPLOADED IMAGE 1) */}
       <section className="pt-12 pb-6">
         <div className="site-container">
-          <div className="mb-5 flex items-center justify-between">
+          <div className="mb-5 flex items-center justify-between gap-3">
             <h2 className="font-display text-xl font-bold text-navy-900 sm:text-2xl">
               Popular Solutions
             </h2>
@@ -1111,14 +1116,15 @@ export function HomePage() {
                   </ul>
                 </motion.div>
               </AnimatePresence>
-              <button
+              <ActionButton
                 type="button"
+                variant="accent"
+                fullWidth
+                className="mt-6"
                 onClick={() => prefillService('Apartment & Facility Management')}
-                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 text-sm font-bold text-white transition-colors hover:bg-brand-blue"
               >
-                <span>Request Community Proposal</span>
-                <ArrowRight className="h-4 w-4 text-gold-400" aria-hidden="true" />
-              </button>
+                Request Community Proposal
+              </ActionButton>
             </div>
           </div>
 

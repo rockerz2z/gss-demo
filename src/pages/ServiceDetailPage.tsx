@@ -97,10 +97,10 @@ export function ServiceDetailPage({ service }: { service: ServiceItem }) {
                   </h3>
                   <p className="mt-1 text-xs leading-snug text-ink-500">{other.tagline}</p>
                 </div>
-                <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-navy-900/12 bg-white py-1 pl-3.5 pr-1 text-xs font-bold text-navy-900 transition-all duration-200 group-hover:border-navy-900 group-hover:bg-navy-900 group-hover:text-white">
+                <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-navy-900 bg-navy-900 py-1 pl-3.5 pr-1 text-xs font-bold leading-none text-white shadow-sm transition-all duration-200 group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:shadow-md">
                   <span>Open</span>
                   <span
-                    className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-blue-soft text-brand-blue transition-colors duration-200 group-hover:bg-gold-500 group-hover:text-navy-950"
+                    className="flex h-6 w-6 items-center justify-center rounded-full bg-gold-500 text-navy-950 transition-colors duration-200 group-hover:bg-white group-hover:text-navy-900"
                     aria-hidden="true"
                   >
                     <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />

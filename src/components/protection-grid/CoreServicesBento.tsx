@@ -84,10 +84,10 @@ export function CoreServicesBento() {
                     <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/78">
                       {item.summary}
                     </p>
-                    <span className="mt-5 inline-flex w-fit items-center gap-2.5 rounded-full border border-gold-500/45 bg-navy-950/90 py-1.5 pl-4 pr-1.5 text-xs font-bold uppercase tracking-[0.1em] text-gold-400 transition-colors duration-200 group-hover:border-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950">
+                    <span className="mt-5 inline-flex w-fit items-center gap-2.5 rounded-full border border-white/20 bg-navy-900 py-1.5 pl-4 pr-1.5 text-xs font-bold leading-none uppercase tracking-[0.08em] text-white shadow-sm transition-all duration-200 group-hover:border-brand-blue group-hover:bg-brand-blue">
                       <span>Learn More</span>
                       <span
-                        className="flex h-6 w-6 items-center justify-center rounded-full bg-gold-500 text-navy-950 transition-colors duration-200 group-hover:bg-navy-950 group-hover:text-gold-400"
+                        className="flex h-6 w-6 items-center justify-center rounded-full bg-gold-500 text-navy-950 transition-colors duration-200 group-hover:bg-white group-hover:text-navy-900"
                         aria-hidden="true"
                       >
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

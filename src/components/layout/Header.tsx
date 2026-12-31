@@ -68,19 +68,19 @@ export function Header() {
       </a>
 
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#041226]/95 shadow-lg shadow-[#041226]/30 backdrop-blur-lg">
-        <div className="site-container flex h-[72px] items-center justify-between gap-3 sm:h-[82px]">
+        <div className="site-container flex h-[72px] items-center justify-between gap-2 sm:h-[80px] sm:gap-3">
           {/* Official GSS Logo */}
           <Link
             to="/"
             aria-label={`${COMPANY.name} Home`}
-            className="flex shrink-0 items-center rounded-xl bg-white/95 px-2.5 py-1.5 shadow-sm ring-1 ring-white/25 transition-opacity hover:opacity-95"
+            className="flex shrink-0 items-center rounded-xl bg-white/95 px-2 py-1 shadow-sm ring-1 ring-white/25 transition-opacity hover:opacity-95 sm:px-2.5 sm:py-1.5"
           >
             <img
               src="/assets/brand/gss-logo-header.webp"
               alt="Official GSS Security and Facility Management Services Logo"
               width={380}
               height={151}
-              className="h-9 w-auto object-contain sm:h-11"
+              className="h-8 w-auto object-contain sm:h-11"
             />
           </Link>
 
@@ -102,13 +102,13 @@ export function Header() {
                       aria-expanded={megaOpen}
                       aria-haspopup="true"
                       onClick={() => setMegaOpen((prev) => !prev)}
-                      className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-white/5 ${
+                      className={`inline-flex h-11 items-center gap-1 whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold leading-none transition-colors hover:bg-white/5 xl:px-3 ${
                         active || megaOpen ? 'text-gold-400' : 'text-slate-200 hover:text-gold-400'
                       }`}
                     >
                       <span>{item.label}</span>
                       <ChevronDown
-                        className={`h-4 w-4 transition-transform ${megaOpen ? 'rotate-180' : ''}`}
+                        className={`h-4 w-4 shrink-0 transition-transform ${megaOpen ? 'rotate-180' : ''}`}
                         aria-hidden="true"
                       />
                     </button>
@@ -162,15 +162,15 @@ export function Header() {
                 <Link
                   key={item.label}
                   to={item.to}
-                  className={`relative rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-white/5 ${
+                  className={`relative inline-flex h-11 items-center whitespace-nowrap rounded-xl px-2.5 text-sm font-semibold leading-none transition-colors hover:bg-white/5 xl:px-3 ${
                     active ? 'text-gold-400' : 'text-slate-200 hover:text-gold-400'
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-3 bottom-1.5 h-[2px] rounded-full bg-gold-500"
+                      className="absolute inset-x-2.5 bottom-1.5 h-[2px] rounded-full bg-gold-500 xl:inset-x-3"
                     />
                   )}
                 </Link>
@@ -179,20 +179,26 @@ export function Header() {
           </nav>
 
           {/* Right CTA & Mobile Menu Toggle */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <a
               href={COMPANY.phoneHref}
-              className="hidden items-center gap-2 text-sm font-semibold text-slate-100 transition-colors hover:text-gold-400 xl:inline-flex"
+              className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold leading-none text-slate-100 transition-colors hover:bg-white/5 hover:text-gold-400 xl:inline-flex"
             >
-              <Phone className="h-4 w-4 text-gold-500" aria-hidden="true" />
+              <Phone className="h-4 w-4 shrink-0 text-gold-500" aria-hidden="true" />
               <span>{COMPANY.phoneDisplay}</span>
             </a>
+            <span aria-hidden="true" className="hidden h-5 w-px bg-white/15 xl:block" />
             <Link
               to="/contact"
-              className="hidden min-h-[44px] items-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 text-sm font-bold text-navy-950 shadow-md transition-colors hover:bg-gold-400 sm:inline-flex"
+              className="group inline-flex min-h-[38px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-gold-500 py-1 pl-3.5 pr-1 text-xs font-bold leading-none text-navy-950 shadow-sm transition-all duration-200 hover:bg-gold-400 active:scale-[0.98] sm:min-h-[44px] sm:gap-2.5 sm:py-1.5 sm:pl-5 sm:pr-1.5 sm:text-sm"
             >
-              <span>Get Free Assessment</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span>Enquire Now</span>
+              <span
+                aria-hidden="true"
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-950 text-gold-400 transition-transform duration-200 group-hover:bg-navy-900 sm:h-8 sm:w-8"
+              >
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
+              </span>
             </Link>
             <button
               type="button"
@@ -200,9 +206,9 @@ export function Header() {
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-white transition-colors hover:bg-white/15 lg:hidden"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white transition-colors hover:bg-white/15 sm:h-11 sm:w-11 lg:hidden"
             >
-              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {mobileOpen ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6" />}
             </button>
           </div>
         </div>
@@ -299,13 +305,19 @@ export function Header() {
               <Link
                 to="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[48px] items-center justify-center rounded-xl bg-gold-500 px-4 text-sm font-bold text-navy-950"
+                className="group flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-gold-500 py-1.5 pl-5 pr-1.5 text-sm font-bold leading-none text-navy-950"
               >
-                Request Site Assessment
+                <span>Enquire Now</span>
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-950 text-gold-400"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </Link>
               <a
                 href={COMPANY.phoneHref}
-                className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-bold text-white"
+                className="flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-bold text-white"
               >
                 <Phone className="h-4 w-4 text-gold-400" aria-hidden="true" />
                 Call {COMPANY.phoneDisplay}
