@@ -43,7 +43,7 @@ import { LocationAutocomplete } from '../components/home/LocationAutocomplete';
 import { HeroSecurityScene } from '../components/home/HeroSecurityScene';
 import { QRTProtocolOrb } from '../components/home/QRTProtocolOrb';
 import { ActionButton } from '../components/ui/Buttons';
-import { TurnstileWidget } from '../components/ui/TurnstileWidget';
+import { formatTurnstileError, TurnstileWidget } from '../components/ui/TurnstileWidget';
 import { ARCHITECTURAL_EASE } from '../components/ui/MotionPrimitives';
 
 interface ServiceModalData {
@@ -1827,8 +1827,8 @@ export function HomePage() {
                     setTurnstileError(undefined);
                   }}
                   onExpire={() => setTurnstileToken('')}
-                  onError={() =>
-                    setTurnstileError('Verification expired or encountered an error. Please retry.')
+                  onError={(code) =>
+                    setTurnstileError(code ? formatTurnstileError(code) : undefined)
                   }
                   resetSignal={turnstileReset}
                   errorMessage={turnstileError}

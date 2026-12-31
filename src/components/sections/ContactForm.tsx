@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Mail, Copy, Check, CheckCircle2, AlertCircle, ArrowRight, ChevronDown, Loader2 } from 'lucide-react';
 import { COMPANY, PROPERTY_TYPES, SERVICE_OPTIONS } from '../../data/gssData';
 import { LocationAutocomplete } from '../home/LocationAutocomplete';
-import { TurnstileWidget } from '../ui/TurnstileWidget';
+import { formatTurnstileError, TurnstileWidget } from '../ui/TurnstileWidget';
 
 interface FormState {
   fullName: string;
@@ -455,8 +455,8 @@ export function ContactForm({
             setTurnstileError(undefined);
           }}
           onExpire={() => setTurnstileToken('')}
-          onError={() =>
-            setTurnstileError('Verification expired or encountered an error. Please retry.')
+          onError={(code) =>
+            setTurnstileError(code ? formatTurnstileError(code) : undefined)
           }
           resetSignal={turnstileReset}
           errorMessage={turnstileError}
