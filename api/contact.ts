@@ -11,6 +11,12 @@ interface ContactPayload {
   siteLocation?: string;
   message?: string;
   website?: string; // honeypot
+  turnstileToken?: string;
+}
+
+interface TurnstileVerifyResponse {
+  success: boolean;
+  'error-codes'?: string[];
 }
 
 const ALLOWED_ORIGINS = new Set([
@@ -116,6 +122,59 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
   }
   if (message.length < 10) {
     return sendJson(res, 400, { ok: false, error: 'Please include brief site details.' });
+  }
+
+  // Cloudflare Turnstile server-side verification
+  const turnstileSecret = (process.env.TURNSTILE_SECRET_KEY ?? '').trim();
+  const turnstileToken = String(data.turnstileToken ?? '').trim();
+  if (!turnstileSecret) {
+    return sendJson(res, 503, {
+      ok: false,
+      error: 'Security verification is not configured on the server yet.',
+    });
+  }
+  if (!turnstileToken) {
+    return sendJson(res, 400, {
+      ok: false,
+      error: 'Please complete the security verification check before submitting.',
+    });
+  }
+
+  try {
+    const forwarded = req.headers['x-forwarded-for'];
+    const remoteIp = Array.isArray(forwarded)
+      ? forwarded[0]
+      : typeof forwarded === 'string'
+        ? forwarded.split(',')[0].trim()
+        : '';
+
+    const verifyBody = new URLSearchParams({
+      secret: turnstileSecret,
+      response: turnstileToken,
+    });
+    if (remoteIp) verifyBody.set('remoteip', remoteIp);
+
+    const verifyRes = await fetch(
+      'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: verifyBody.toString(),
+      },
+    );
+    const verifyJson = (await verifyRes.json()) as TurnstileVerifyResponse;
+    if (!verifyRes.ok || !verifyJson.success) {
+      return sendJson(res, 403, {
+        ok: false,
+        error: 'Security verification failed or expired. Please try the check again.',
+      });
+    }
+  } catch (err) {
+    console.error('Turnstile verify failed:', err instanceof Error ? err.message : 'Unknown error');
+    return sendJson(res, 502, {
+      ok: false,
+      error: 'Could not verify security check right now. Please try again or email GSS directly.',
+    });
   }
 
   const smtpUser = (process.env.SMTP_USER ?? '').trim();

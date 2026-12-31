@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Mail, Copy, Check, CheckCircle2, AlertCircle, ArrowRight, ChevronDown, Loader2 } from 'lucide-react';
 import { COMPANY, PROPERTY_TYPES, SERVICE_OPTIONS } from '../../data/gssData';
 import { LocationAutocomplete } from '../home/LocationAutocomplete';
+import { TurnstileWidget } from '../ui/TurnstileWidget';
 
 interface FormState {
   fullName: string;
@@ -35,6 +36,9 @@ export function ContactForm({
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [honeypot, setHoneypot] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileError, setTurnstileError] = useState<string | undefined>(undefined);
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [sentSuccess, setSentSuccess] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
@@ -91,7 +95,11 @@ export function ContactForm({
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) return;
+    if (!turnstileToken) {
+      setTurnstileError('Please complete the security verification check below.');
+    }
+    if (Object.keys(validationErrors).length > 0 || !turnstileToken) return;
+    setTurnstileError(undefined);
 
     const subject = `Site Assessment Enquiry — ${form.propertyType} (${form.siteLocation.trim()})`;
     const bodyLines = [
@@ -133,6 +141,7 @@ export function ContactForm({
           siteLocation: form.siteLocation.trim(),
           message: form.message.trim(),
           website: honeypot,
+          turnstileToken,
         }),
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
@@ -159,6 +168,8 @@ export function ContactForm({
       );
     } finally {
       setSubmitting(false);
+      setTurnstileToken('');
+      setTurnstileReset((n) => n + 1);
     }
   };
 
@@ -195,12 +206,12 @@ export function ContactForm({
           Request a Site Assessment
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-500">
-          Share your property details below. This website formats a structured email enquiry
-          addressed to{' '}
+          Share your property details below. Enquiries are protected by Cloudflare Turnstile
+          and emailed directly to{' '}
           <a href={COMPANY.emailHref} className="font-semibold text-brand-blue underline underline-offset-2">
             {COMPANY.email}
-          </a>{' '}
-          directly in your browser without using a third-party server.
+          </a>
+          .
         </p>
       </div>
 
@@ -436,6 +447,19 @@ export function ContactForm({
           value={honeypot}
           onChange={(e) => setHoneypot(e.target.value)}
           className="hidden"
+        />
+
+        <TurnstileWidget
+          onVerify={(token) => {
+            setTurnstileToken(token);
+            setTurnstileError(undefined);
+          }}
+          onExpire={() => setTurnstileToken('')}
+          onError={() =>
+            setTurnstileError('Verification expired or encountered an error. Please retry.')
+          }
+          resetSignal={turnstileReset}
+          errorMessage={turnstileError}
         />
 
         <div className="flex flex-col justify-between gap-3 pt-1 sm:flex-row sm:items-center">

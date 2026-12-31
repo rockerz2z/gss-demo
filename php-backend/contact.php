@@ -102,6 +102,41 @@ if ($propertyType === '' || $siteLocation === '' || empty($servicesArr) || mb_st
     exit;
 }
 
+// Cloudflare Turnstile server-side verification
+$turnstileSecret = trim((string)(getenv('TURNSTILE_SECRET_KEY') ?: ''));
+$turnstileToken  = trim((string)($data['turnstileToken'] ?? ''));
+if ($turnstileSecret === '') {
+    http_response_code(503);
+    echo json_encode(['ok' => false, 'error' => 'Security verification is not configured on the server.']);
+    exit;
+}
+if ($turnstileToken === '') {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'error' => 'Please complete the security verification check.']);
+    exit;
+}
+
+$verifyPayload = http_build_query([
+    'secret'   => $turnstileSecret,
+    'response' => $turnstileToken,
+    'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
+]);
+$verifyCtx = stream_context_create([
+    'http' => [
+        'method'  => 'POST',
+        'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
+        'content' => $verifyPayload,
+        'timeout' => 10,
+    ],
+]);
+$verifyRaw = @file_get_contents('https://challenges.cloudflare.com/turnstile/v0/siteverify', false, $verifyCtx);
+$verifyJson = is_string($verifyRaw) ? json_decode($verifyRaw, true) : null;
+if (!is_array($verifyJson) || empty($verifyJson['success'])) {
+    http_response_code(403);
+    echo json_encode(['ok' => false, 'error' => 'Security verification failed or expired. Please try again.']);
+    exit;
+}
+
 $smtpUser = trim((string)(getenv('SMTP_USER') ?: ''));
 $smtpPass = preg_replace('/\s+/', '', (string)(getenv('SMTP_PASS') ?: '')) ?? '';
 $smtpTo   = trim((string)(getenv('SMTP_TO') ?: $smtpUser));

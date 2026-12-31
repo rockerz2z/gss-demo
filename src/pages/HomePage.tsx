@@ -43,6 +43,7 @@ import { LocationAutocomplete } from '../components/home/LocationAutocomplete';
 import { HeroSecurityScene } from '../components/home/HeroSecurityScene';
 import { QRTProtocolOrb } from '../components/home/QRTProtocolOrb';
 import { ActionButton } from '../components/ui/Buttons';
+import { TurnstileWidget } from '../components/ui/TurnstileWidget';
 import { ARCHITECTURAL_EASE } from '../components/ui/MotionPrimitives';
 
 interface ServiceModalData {
@@ -423,6 +424,9 @@ export function HomePage() {
   const [services, setServices] = useState<string[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [honeypot, setHoneypot] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileError, setTurnstileError] = useState<string | undefined>(undefined);
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [sentSuccess, setSentSuccess] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
@@ -483,7 +487,11 @@ export function HomePage() {
       next.message = 'Please provide a brief overview of your requirements.';
 
     setErrors(next);
-    if (Object.keys(next).length > 0) return;
+    if (!turnstileToken) {
+      setTurnstileError('Please complete the security verification check below.');
+    }
+    if (Object.keys(next).length > 0 || !turnstileToken) return;
+    setTurnstileError(undefined);
 
     const subject = `Site Assessment Enquiry — ${property} (${location.trim()})`;
     const body = [
@@ -525,6 +533,7 @@ export function HomePage() {
           siteLocation: location.trim(),
           message: message.trim(),
           website: honeypot,
+          turnstileToken,
         }),
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
@@ -549,6 +558,8 @@ export function HomePage() {
       );
     } finally {
       setSubmitting(false);
+      setTurnstileToken('');
+      setTurnstileReset((n) => n + 1);
     }
   };
 
@@ -1808,6 +1819,19 @@ export function HomePage() {
                   value={honeypot}
                   onChange={(e) => setHoneypot(e.target.value)}
                   className="hidden"
+                />
+
+                <TurnstileWidget
+                  onVerify={(token) => {
+                    setTurnstileToken(token);
+                    setTurnstileError(undefined);
+                  }}
+                  onExpire={() => setTurnstileToken('')}
+                  onError={() =>
+                    setTurnstileError('Verification expired or encountered an error. Please retry.')
+                  }
+                  resetSignal={turnstileReset}
+                  errorMessage={turnstileError}
                 />
 
                 <div className="flex flex-col justify-between gap-3 pt-2 sm:flex-row sm:items-center">
