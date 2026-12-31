@@ -13,7 +13,7 @@ import { SeoHead } from '../components/ui/SeoHead';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { PageNavigator } from '../components/ui/PageNavigator';
 import { CTASection } from '../components/sections/CTASection';
-import { PrimaryButton } from '../components/ui/Buttons';
+import { ActionButton, PrimaryButton } from '../components/ui/Buttons';
 import { ARCHITECTURAL_EASE, RevealText } from '../components/ui/MotionPrimitives';
 
 const PILLAR_DETAILS: string[] = [
@@ -217,12 +217,9 @@ export function WhyGssPage() {
               </strong>{' '}
               {DELIVERABLES[step]}
             </p>
-            <Link
-              to="/contact"
-              className="shrink-0 text-sm font-bold text-gold-400 hover:text-gold-300"
-            >
-              Discuss Step {WORKING_PROCESS[step].step} &rarr;
-            </Link>
+            <ActionButton to="/contact" variant="gold" size="sm">
+              Discuss Step {WORKING_PROCESS[step].step}
+            </ActionButton>
           </div>
         </div>
       </section>

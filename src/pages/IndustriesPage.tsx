@@ -8,7 +8,7 @@ import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { PageNavigator } from '../components/ui/PageNavigator';
 import { CTASection } from '../components/sections/CTASection';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
-import { PrimaryButton } from '../components/ui/Buttons';
+import { ActionButton, PrimaryButton } from '../components/ui/Buttons';
 import { ARCHITECTURAL_EASE, RevealText } from '../components/ui/MotionPrimitives';
 
 const CATEGORY_MAP: Record<string, string> = {
@@ -259,16 +259,19 @@ export function IndustriesPage() {
                     <h3 className="font-display text-lg font-bold text-navy-900">{ind.title}</h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-500">{ind.summary}</p>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                    <span className="text-xs font-bold text-brand-blue">View focus</span>
-                    <Link
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
+                    <span className="inline-flex items-center rounded-full bg-brand-blue-soft px-3 py-1 text-[11px] font-bold text-brand-blue">
+                      View focus
+                    </span>
+                    <ActionButton
                       to={`/contact?property=${encodeURIComponent(PROPERTY_TYPE_MAP[ind.id] ?? 'Other')}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-navy-900 hover:text-brand-blue"
+                      variant="card"
+                      size="sm"
+                      icon={<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
                     >
-                      <span>Quote</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
+                      Quote
+                    </ActionButton>
                   </div>
                 </div>
               </article>

@@ -5,6 +5,7 @@ import { SeoHead } from '../components/ui/SeoHead';
 import { PageNavigator } from '../components/ui/PageNavigator';
 import { CTASection } from '../components/sections/CTASection';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
+import { ActionButton } from '../components/ui/Buttons';
 import {
   AmenitiesServiceView,
   ApartmentServiceView,
@@ -76,13 +77,9 @@ export function ServiceDetailPage({ service }: { service: ServiceItem }) {
             <h2 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">
               Explore Other GSS Services
             </h2>
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-navy-900"
-            >
-              <span>Compare All 6 Services</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <ActionButton to="/services" variant="accent" size="sm">
+              Compare All 6 Services
+            </ActionButton>
           </div>
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {otherServices.map((other) => (
@@ -100,8 +97,14 @@ export function ServiceDetailPage({ service }: { service: ServiceItem }) {
                   </h3>
                   <p className="mt-1 text-xs leading-snug text-ink-500">{other.tagline}</p>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-brand-blue">
-                  Open <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-navy-900/12 bg-white py-1 pl-3.5 pr-1 text-xs font-bold text-navy-900 transition-all duration-200 group-hover:border-navy-900 group-hover:bg-navy-900 group-hover:text-white">
+                  <span>Open</span>
+                  <span
+                    className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-blue-soft text-brand-blue transition-colors duration-200 group-hover:bg-gold-500 group-hover:text-navy-950"
+                    aria-hidden="true"
+                  >
+                    <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </span>
                 </span>
               </Link>
             ))}

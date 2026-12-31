@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X, Phone, ArrowRight } from 'lucide-react';
 import { COMPANY, SERVICES } from '../../data/gssData';
 import { ServiceIcon } from '../ui/ServiceIcon';
+import { ActionButton } from '../ui/Buttons';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -119,13 +120,9 @@ export function Header() {
                             <span className="text-xs font-bold uppercase tracking-wider text-brand-blue">
                               GSS Integrated Services
                             </span>
-                            <Link
-                              to="/services"
-                              className="inline-flex items-center gap-1 text-xs font-bold text-navy-900 hover:text-brand-blue"
-                            >
-                              <span>View All 6 Services</span>
-                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                            </Link>
+                            <ActionButton to="/services" variant="outline" size="sm">
+                              View All 6 Services
+                            </ActionButton>
                           </div>
                           <div className="grid grid-cols-2 gap-2">
                             {SERVICES.map((srv) => (
@@ -150,9 +147,9 @@ export function Header() {
                             <span className="font-medium text-slate-200">
                               Questions about staffing, scope or compliance?
                             </span>
-                            <Link to="/faq" className="shrink-0 font-bold text-gold-400 hover:underline">
-                              Read FAQ &rarr;
-                            </Link>
+                            <ActionButton to="/faq" variant="gold" size="sm">
+                              Read FAQ
+                            </ActionButton>
                           </div>
                         </div>
                       </div>

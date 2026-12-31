@@ -26,7 +26,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { COMPANY, QRT_STEPS, type ServiceItem } from '../../data/gssData';
-import { PrimaryButton } from '../ui/Buttons';
+import { ActionButton, PrimaryButton } from '../ui/Buttons';
 import { QRTProtocolOrb } from '../home/QRTProtocolOrb';
 import { Breadcrumbs } from '../ui/Breadcrumbs';
 import { ARCHITECTURAL_EASE, RevealText } from '../ui/MotionPrimitives';
@@ -965,13 +965,14 @@ export function AmenitiesServiceView({ service }: { service: ServiceItem }) {
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-ink-500">{card.desc}</p>
                   </div>
-                  <Link
+                  <ActionButton
                     to="/contact?service=Amenities%20%26%20Outdoor%20Services"
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 hover:text-brand-blue"
+                    variant="card"
+                    size="sm"
+                    className="mt-5"
                   >
-                    <span>Include in proposal</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
+                    Include in proposal
+                  </ActionButton>
                 </div>
               );
             })}

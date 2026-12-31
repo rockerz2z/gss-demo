@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ShieldAlert, ArrowRight, Radio } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ShieldAlert, Radio } from 'lucide-react';
 import { QRT_STEPS } from '../../data/gssData';
+import { ActionButton } from '../ui/Buttons';
 import { SectionReveal, ARCHITECTURAL_EASE } from '../ui/MotionPrimitives';
 
 export function QRTSignalTimeline() {
@@ -105,13 +105,9 @@ export function QRTSignalTimeline() {
               actual service levels are documented in the client agreement.
             </p>
           </div>
-          <Link
-            to="/services/quick-response-team"
-            className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-gold-400 hover:text-gold-300"
-          >
+          <ActionButton to="/services/quick-response-team" variant="gold" size="sm">
             Full QRT Scope
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+          </ActionButton>
         </div>
       </div>
     </section>

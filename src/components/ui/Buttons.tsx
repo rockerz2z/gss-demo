@@ -137,3 +137,124 @@ export function SecondaryButton({
     </button>
   );
 }
+
+type ActionButtonVariant = 'card' | 'accent' | 'outline' | 'gold';
+type ActionButtonSize = 'sm' | 'md';
+
+interface ActionButtonProps {
+  children: React.ReactNode;
+  to?: string;
+  href?: string;
+  onClick?: (e: React.MouseEvent<HTMLElement>) => void;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: ActionButtonVariant;
+  size?: ActionButtonSize;
+  className?: string;
+  external?: boolean;
+  icon?: React.ReactNode;
+  ariaLabel?: string;
+  fullWidth?: boolean;
+}
+
+const ACTION_VARIANT_STYLES: Record<
+  ActionButtonVariant,
+  { wrapper: string; badge: string }
+> = {
+  card: {
+    wrapper:
+      'border border-navy-900/12 bg-brand-blue-soft/70 text-navy-900 hover:border-navy-900 hover:bg-navy-900 hover:text-white hover:shadow-md',
+    badge:
+      'bg-navy-900 text-gold-400 group-hover:bg-gold-500 group-hover:text-navy-950',
+  },
+  accent: {
+    wrapper:
+      'border border-navy-900 bg-navy-900 text-white shadow-sm hover:border-brand-blue hover:bg-brand-blue hover:shadow-md',
+    badge:
+      'bg-gold-500 text-navy-950 group-hover:bg-white group-hover:text-navy-900',
+  },
+  outline: {
+    wrapper:
+      'border border-navy-900/20 bg-white text-navy-900 shadow-xs hover:border-navy-900 hover:bg-navy-900 hover:text-white hover:shadow-sm',
+    badge:
+      'bg-brand-blue-soft text-brand-blue group-hover:bg-gold-500 group-hover:text-navy-950',
+  },
+  gold: {
+    wrapper:
+      'border border-gold-500 bg-gold-500 text-navy-950 shadow-sm hover:border-gold-400 hover:bg-gold-400',
+    badge:
+      'bg-navy-950 text-gold-400 group-hover:bg-navy-900',
+  },
+};
+
+export function ActionButton({
+  children,
+  to,
+  href,
+  onClick,
+  type = 'button',
+  variant = 'card',
+  size = 'md',
+  className = '',
+  external = false,
+  icon,
+  ariaLabel,
+  fullWidth = false,
+}: ActionButtonProps) {
+  const styles = ACTION_VARIANT_STYLES[variant];
+  const sizeClasses =
+    size === 'sm'
+      ? 'min-h-[38px] gap-2.5 py-1 pl-3.5 pr-1 text-xs sm:text-[13px]'
+      : 'min-h-[44px] gap-3 py-1.5 pl-5 pr-1.5 text-sm';
+  const badgeSizeClasses = size === 'sm' ? 'h-6 w-6' : 'h-8 w-8';
+  const iconSizeClasses = size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4';
+
+  const baseClasses = `group inline-flex shrink-0 items-center ${
+    fullWidth ? 'w-full justify-between' : 'w-fit justify-center'
+  } whitespace-nowrap rounded-full font-bold tracking-[0.01em] transition-all duration-200 active:scale-[0.98] ${sizeClasses} ${styles.wrapper} ${className}`;
+
+  const content = (
+    <>
+      <span>{children}</span>
+      <span
+        className={`flex shrink-0 items-center justify-center rounded-full transition-all duration-200 ${badgeSizeClasses} ${styles.badge}`}
+        aria-hidden="true"
+      >
+        {icon !== undefined ? (
+          <span className="transition-transform duration-200 group-hover:translate-x-0.5">
+            {icon}
+          </span>
+        ) : (
+          <ArrowRight
+            className={`${iconSizeClasses} transition-transform duration-200 group-hover:translate-x-0.5`}
+          />
+        )}
+      </span>
+    </>
+  );
+
+  if (to) {
+    return (
+      <Link to={to} className={baseClasses} aria-label={ariaLabel} onClick={onClick}>
+        {content}
+      </Link>
+    );
+  }
+  if (href) {
+    return (
+      <a
+        href={href}
+        className={baseClasses}
+        aria-label={ariaLabel}
+        onClick={onClick}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        {content}
+      </a>
+    );
+  }
+  return (
+    <button type={type} onClick={onClick} aria-label={ariaLabel} className={baseClasses}>
+      {content}
+    </button>
+  );
+}

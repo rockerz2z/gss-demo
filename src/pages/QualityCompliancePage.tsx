@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   CheckCircle2,
   ClipboardCheck,
   FileCheck2,
@@ -24,7 +22,7 @@ import { SeoHead } from '../components/ui/SeoHead';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { PageNavigator } from '../components/ui/PageNavigator';
 import { CTASection } from '../components/sections/CTASection';
-import { PrimaryButton } from '../components/ui/Buttons';
+import { ActionButton, PrimaryButton } from '../components/ui/Buttons';
 import { RevealText, SectionReveal } from '../components/ui/MotionPrimitives';
 
 const COMPLIANCE_PILLARS = [
@@ -345,13 +343,9 @@ export function QualityCompliancePage() {
                 Practical safety built into daily routines.
               </h2>
             </div>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-navy-900"
-            >
-              <span>Request Site Walkthrough</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <ActionButton to="/contact" variant="accent">
+              Request Site Walkthrough
+            </ActionButton>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">

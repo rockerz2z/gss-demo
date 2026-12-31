@@ -1,6 +1,5 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import {
-  ArrowRight,
   ArrowUpRight,
   Clock,
   Globe,
@@ -14,6 +13,7 @@ import { SeoHead } from '../components/ui/SeoHead';
 import { Breadcrumbs } from '../components/ui/Breadcrumbs';
 import { PageNavigator } from '../components/ui/PageNavigator';
 import { ContactForm } from '../components/sections/ContactForm';
+import { ActionButton } from '../components/ui/Buttons';
 import { RevealText } from '../components/ui/MotionPrimitives';
 
 export function ContactPage() {
@@ -90,15 +90,16 @@ export function ContactPage() {
                         <br />
                         {COMPANY.addressLine3}
                       </p>
-                      <a
+                      <ActionButton
                         href={COMPANY.mapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-gold-400 hover:underline"
+                        external
+                        variant="gold"
+                        size="sm"
+                        className="mt-3"
+                        icon={<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />}
                       >
                         Google Maps Directions
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
+                      </ActionButton>
                     </div>
                   </div>
                 </div>
@@ -180,13 +181,9 @@ export function ContactPage() {
                   Quick enquiry answers.
                 </h2>
               </div>
-              <Link
-                to="/faq"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-navy-900"
-              >
-                <span>Open Full FAQ</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <ActionButton to="/faq" variant="accent" size="sm">
+                Open Full FAQ
+              </ActionButton>
             </div>
 
             <div className="grid gap-5 md:grid-cols-3">

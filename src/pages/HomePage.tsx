@@ -42,6 +42,7 @@ import { SeoHead } from '../components/ui/SeoHead';
 import { LocationAutocomplete } from '../components/home/LocationAutocomplete';
 import { HeroSecurityScene } from '../components/home/HeroSecurityScene';
 import { QRTProtocolOrb } from '../components/home/QRTProtocolOrb';
+import { ActionButton } from '../components/ui/Buttons';
 import { ARCHITECTURAL_EASE } from '../components/ui/MotionPrimitives';
 
 interface ServiceModalData {
@@ -722,13 +723,9 @@ export function HomePage() {
             <h2 className="font-display text-xl font-bold text-navy-900 sm:text-2xl">
               Popular Solutions
             </h2>
-            <a
-              href="#services"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-navy-900"
-            >
-              <span>View All</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <ActionButton href="#services" variant="outline" size="sm">
+              View All
+            </ActionButton>
           </div>
 
           <div className="grid grid-cols-2 divide-x divide-y divide-slate-100 overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-sm sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0">
@@ -767,13 +764,9 @@ export function HomePage() {
                 Our Core Services
               </h2>
             </div>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:text-navy-900 sm:text-base"
-            >
-              <span>Request a Custom Quote</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <ActionButton href="#contact" variant="accent">
+              Request a Custom Quote
+            </ActionButton>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -804,14 +797,14 @@ export function HomePage() {
                         {card.desc}
                       </p>
                     </div>
-                    <button
+                    <ActionButton
                       type="button"
                       onClick={() => setModalKey(card.key)}
-                      className="mt-5 inline-flex min-h-[40px] items-center gap-2 text-sm font-bold text-brand-blue hover:text-navy-900 sm:text-base"
+                      variant="card"
+                      className="mt-5"
                     >
-                      <span>Learn More</span>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                    </button>
+                      Learn More
+                    </ActionButton>
                   </div>
                 </article>
               );
@@ -1030,18 +1023,17 @@ export function HomePage() {
                 Complete Care for Better-Managed Communities.
               </h2>
             </div>
-            <a
+            <ActionButton
               href="#contact"
+              variant="accent"
               onClick={(e) => {
                 e.preventDefault();
                 setProperty('Apartment / Gated Community');
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-navy-900"
             >
-              <span>Request RWA Proposal</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+              Request RWA Proposal
+            </ActionButton>
           </div>
 
           {/* Interactive Tab Switcher */}
@@ -1162,14 +1154,15 @@ export function HomePage() {
                       <h4 className="font-display text-lg font-bold text-navy-900">{sol.title}</h4>
                       <p className="mt-2 text-sm leading-relaxed text-ink-500">{sol.desc}</p>
                     </div>
-                    <button
+                    <ActionButton
                       type="button"
                       onClick={() => setModalKey(sol.key)}
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-navy-900"
+                      variant="card"
+                      size="sm"
+                      className="mt-5"
                     >
-                      <span>View Scope</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
+                      View Scope
+                    </ActionButton>
                   </div>
                 </div>
               ))}
@@ -1339,12 +1332,9 @@ export function HomePage() {
                 </strong>{' '}
                 {PROCESS_DELIVERABLES[processStep]}
               </div>
-              <a
-                href="#contact"
-                className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-navy-900 hover:text-brand-blue"
-              >
-                Start Now <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+              <ActionButton href="#contact" variant="accent" size="sm">
+                Start Now
+              </ActionButton>
             </div>
           </div>
 
@@ -1585,15 +1575,16 @@ export function HomePage() {
                   <div>
                     <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Address</div>
                     <p className="mt-1 leading-relaxed text-slate-100">{COMPANY.fullAddress}</p>
-                    <a
+                    <ActionButton
                       href={COMPANY.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-gold-400 hover:underline"
+                      external
+                      variant="gold"
+                      size="sm"
+                      className="mt-3"
+                      icon={<ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />}
                     >
-                      <span>Google Maps Directions</span>
-                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                      Google Maps Directions
+                    </ActionButton>
                   </div>
                 </div>
 
