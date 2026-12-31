@@ -9,6 +9,7 @@
       content="Integrated security services, Quick Response Team support, apartment management, housekeeping, technical maintenance and amenity care in Bengaluru, Karnataka."
     />
     <meta name="theme-color" content="#032251" />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.gsssecurityindia.com/" />
 
     <!-- Open Graph -->
@@ -44,7 +45,35 @@
     />
 
     <!-- Preload Hero LCP Cutout -->
-    <link rel="preload" as="image" type="image/webp" href="/assets/cutouts/guardian-hero.webp" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/cutouts/gss-hero-officer.webp" />
+
+    <!-- Static LocalBusiness Structured Data (for JS & non-JS search/AI crawlers) -->
+    <script id="gss-json-ld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://www.gsssecurityindia.com/#organization",
+        "name": "GSS Security and Facility Management Services",
+        "url": "https://www.gsssecurityindia.com/",
+        "logo": "https://www.gsssecurityindia.com/assets/brand/gss-logo.webp",
+        "image": "https://www.gsssecurityindia.com/assets/hero/hero-security.webp",
+        "telephone": "+91-84313-80657",
+        "email": "gss.security18@gmail.com",
+        "description": "Integrated security services, Quick Response Team coordination, apartment management, housekeeping, technical maintenance and amenity care in Bengaluru, Karnataka.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "No 20, Ground Floor, S R Layout, Basavanapura Main Road, K R Puram",
+          "addressLocality": "Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560036",
+          "addressCountry": "IN"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "Karnataka"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

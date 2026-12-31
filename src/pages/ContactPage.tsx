@@ -34,7 +34,7 @@ export function ContactPage() {
         <div className="site-container">
           <Breadcrumbs items={[{ label: 'Contact Us' }]} tone="light" currentPath="/contact" />
 
-          <div className="grid items-stretch gap-8 lg:grid-cols-12">
+          <div className="grid items-start gap-8 lg:grid-cols-12">
             {/* Dark Direct Contact Studio Panel */}
             <div className="flex flex-col justify-between rounded-3xl bg-[#041226] p-7 text-white shadow-xl sm:p-9 lg:col-span-5">
               <div>

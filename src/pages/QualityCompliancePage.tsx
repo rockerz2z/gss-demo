@@ -296,7 +296,11 @@ export function QualityCompliancePage() {
             })}
           </div>
 
-          <div className="mt-6 grid items-center gap-8 overflow-hidden rounded-3xl border border-navy-900/10 bg-surface-bg p-5 sm:p-8 lg:grid-cols-12">
+          <div
+            role="tabpanel"
+            aria-label={activePillar.title}
+            className="mt-6 grid items-center gap-8 overflow-hidden rounded-3xl border border-navy-900/10 bg-surface-bg p-5 sm:p-8 lg:grid-cols-12"
+          >
             <div className="overflow-hidden rounded-2xl bg-navy-900 lg:col-span-5">
               <img
                 src={activePillar.img}
@@ -444,7 +448,7 @@ export function QualityCompliancePage() {
                 <tbody className="divide-y divide-slate-200 bg-white">
                   {DOCUMENTATION_CHECKLIST.map((doc) => (
                     <tr key={doc.code} className="hover:bg-surface-bg">
-                      <td className="px-5 py-3.5 font-mono text-xs font-bold text-brand-blue">
+                      <td className="whitespace-nowrap px-5 py-3.5 font-mono text-xs font-bold text-brand-blue">
                         {doc.code}
                       </td>
                       <td className="px-5 py-3.5 font-medium text-navy-900">{doc.item}</td>

@@ -238,7 +238,9 @@ export function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
               </p>
               <button
                 type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onClick={() => {
+                  window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+                }}
                 className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full bg-navy-900 px-4 py-1.5 text-xs font-bold text-gold-400 hover:bg-brand-blue hover:text-white"
               >
                 <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />

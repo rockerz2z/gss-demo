@@ -221,7 +221,7 @@ export function WhyGssPage() {
               to="/contact"
               className="shrink-0 text-sm font-bold text-gold-400 hover:text-gold-300"
             >
-              Start Step 01 &rarr;
+              Discuss Step {WORKING_PROCESS[step].step} &rarr;
             </Link>
           </div>
         </div>

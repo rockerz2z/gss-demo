@@ -20,6 +20,7 @@ export function NotFoundPage() {
         title="Page Not Found (404) | GSS"
         description="The requested page could not be found on GSS Security and Facility Management Services."
         canonicalPath="/404"
+        noIndex
       />
       <section className="relative overflow-hidden bg-[#041226] pt-28 pb-0 text-white sm:pt-32 lg:pt-36">
         {/* Subtle gold architectural grid */}

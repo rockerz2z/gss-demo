@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Mail, Copy, Check, AlertCircle, ArrowRight } from 'lucide-react';
+import { Mail, Copy, Check, AlertCircle, ArrowRight, ChevronDown } from 'lucide-react';
 import { COMPANY, PROPERTY_TYPES, SERVICE_OPTIONS } from '../../data/gssData';
 import { LocationAutocomplete } from '../home/LocationAutocomplete';
 
@@ -259,28 +259,34 @@ export function ContactForm({
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="propertyType" className="block text-xs font-bold uppercase tracking-wider text-navy-900">
+            <label htmlFor="propertyType" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-navy-900">
               Property / Industry Type <span className="text-red-600">*</span>
             </label>
-            <select
-              id="propertyType"
-              name="propertyType"
-              required
-              value={form.propertyType}
-              onChange={(e) => {
-                setForm({ ...form, propertyType: e.target.value });
-                if (errors.propertyType) setErrors({ ...errors, propertyType: undefined });
-              }}
-              aria-invalid={Boolean(errors.propertyType)}
-              className={`${inputBase} ${errors.propertyType ? 'border-red-500' : 'border-slate-300'}`}
-            >
-              <option value="">Select property type</option>
-              {PROPERTY_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                id="propertyType"
+                name="propertyType"
+                required
+                value={form.propertyType}
+                onChange={(e) => {
+                  setForm({ ...form, propertyType: e.target.value });
+                  if (errors.propertyType) setErrors({ ...errors, propertyType: undefined });
+                }}
+                aria-invalid={Boolean(errors.propertyType)}
+                className={`h-[46px] w-full appearance-none rounded-xl border bg-surface-bg px-4 pr-10 text-sm text-ink-900 outline-none focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/15 ${errors.propertyType ? 'border-red-500' : 'border-slate-300'}`}
+              >
+                <option value="">Select property type</option>
+                {PROPERTY_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500"
+                aria-hidden="true"
+              />
+            </div>
             {errors.propertyType && (
               <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-600">
                 <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />

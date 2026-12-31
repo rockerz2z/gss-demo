@@ -269,7 +269,7 @@ export function LocationAutocomplete({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           autoComplete="off"
-          className="w-full rounded-xl border border-slate-300 bg-surface-bg px-4 py-3 text-sm text-ink-900 outline-none focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/15"
+          className="h-[46px] w-full rounded-xl border border-slate-300 bg-surface-bg px-4 text-sm text-ink-900 outline-none focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/15"
         />
         {dropdownList}
       </div>

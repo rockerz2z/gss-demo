@@ -6,6 +6,7 @@ interface SeoHeadProps {
   description: string;
   canonicalPath?: string;
   ogImage?: string;
+  noIndex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -14,6 +15,7 @@ export function SeoHead({
   description,
   canonicalPath = '/',
   ogImage = '/assets/hero/hero-security.webp',
+  noIndex = false,
   jsonLd,
 }: SeoHeadProps) {
   useEffect(() => {
@@ -44,6 +46,7 @@ export function SeoHead({
       : `https://www.gsssecurityindia.com${ogImage}`;
 
     setMeta('meta[name="description"]', 'content', description);
+    setMeta('meta[name="robots"]', 'content', noIndex ? 'noindex, follow' : 'index, follow');
     setMeta('meta[property="og:title"]', 'content', fullTitle);
     setMeta('meta[property="og:description"]', 'content', description);
     setMeta('meta[property="og:url"]', 'content', canonicalUrl);
@@ -103,7 +106,7 @@ export function SeoHead({
       : [orgSchema];
 
     script.textContent = JSON.stringify(payload);
-  }, [title, description, canonicalPath, ogImage, jsonLd]);
+  }, [title, description, canonicalPath, ogImage, noIndex, jsonLd]);
 
   return null;
 }
