@@ -19,7 +19,7 @@ const PRIVACY_SECTIONS = [
     title: '2. Information You Voluntarily Provide',
     body: [
       'When you use the Request a Site Assessment form, you may enter your name, organisation/RWA name, email address, phone number, property type, required services, site location, and project message.',
-      'This website currently operates without a server-side form database. Form entries are formatted locally inside your browser so you can send a pre-filled email directly to our official address or copy the enquiry text.',
+      'When you submit the Request a Site Assessment form, your name, organisation/RWA name, email address, phone number, property type, required services, site location, and project message are transmitted securely over TLS to our official email inbox via encrypted SMTP. We do not maintain a third-party marketing database of website form submissions.',
     ],
   },
   {

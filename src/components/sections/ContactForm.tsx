@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Mail, Copy, Check, AlertCircle, ArrowRight, ChevronDown } from 'lucide-react';
+import { Mail, Copy, Check, CheckCircle2, AlertCircle, ArrowRight, ChevronDown, Loader2 } from 'lucide-react';
 import { COMPANY, PROPERTY_TYPES, SERVICE_OPTIONS } from '../../data/gssData';
 import { LocationAutocomplete } from '../home/LocationAutocomplete';
 
@@ -34,6 +34,10 @@ export function ContactForm({
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
+  const [honeypot, setHoneypot] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [sentSuccess, setSentSuccess] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [preparedMailto, setPreparedMailto] = useState<string | null>(null);
   const [preparedSummary, setPreparedSummary] = useState<string>('');
   const [copied, setCopied] = useState(false);
@@ -83,7 +87,7 @@ export function ContactForm({
     return next;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
@@ -108,9 +112,54 @@ export function ContactForm({
     const summaryText = bodyLines.join('\n');
     const mailtoUrl = `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summaryText)}`;
 
+    setSubmitting(true);
+    setSentSuccess(false);
+    setSendError(null);
     setPreparedSummary(`To: ${COMPANY.email}\nSubject: ${subject}\n\n${summaryText}`);
     setPreparedMailto(mailtoUrl);
     setCopied(false);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: form.fullName.trim(),
+          company: form.company.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          propertyType: form.propertyType,
+          services: form.services,
+          siteLocation: form.siteLocation.trim(),
+          message: form.message.trim(),
+          website: honeypot,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        throw new Error(json.error || 'Could not send enquiry via server.');
+      }
+      setSentSuccess(true);
+      setPreparedMailto(null);
+      setForm({
+        fullName: '',
+        company: '',
+        email: '',
+        phone: '',
+        propertyType: preselectedProperty ?? '',
+        services: preselectedService ? [preselectedService] : [],
+        siteLocation: '',
+        message: '',
+      });
+    } catch (err) {
+      setSendError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send automatically right now. Please use the email link below.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const copySummary = async () => {
@@ -377,34 +426,71 @@ export function ContactForm({
           )}
         </div>
 
+        {/* Honeypot anti-spam trap */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+          className="hidden"
+        />
+
         <div className="flex flex-col justify-between gap-3 pt-1 sm:flex-row sm:items-center">
           <button
             type="submit"
-            className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-7 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-brand-blue sm:w-auto sm:text-base"
+            disabled={submitting}
+            className="inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-7 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-brand-blue disabled:opacity-65 sm:w-auto sm:text-base"
           >
-            <span>Prepare Enquiry for GSS</span>
-            <ArrowRight className="h-4 w-4 text-gold-400" aria-hidden="true" />
+            {submitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin text-gold-400" aria-hidden="true" />
+                <span>Sending Enquiry...</span>
+              </>
+            ) : (
+              <>
+                <span>Send Site Assessment Request</span>
+                <ArrowRight className="h-4 w-4 text-gold-400" aria-hidden="true" />
+              </>
+            )}
           </button>
           <span className="text-xs text-ink-500 sm:text-sm">
-            Recipient: <strong>{COMPANY.email}</strong>
+            Sent securely to <strong>{COMPANY.email}</strong>
           </span>
         </div>
       </form>
 
-      {preparedMailto && (
+      {sentSuccess && (
         <div
           role="status"
           aria-live="polite"
-          className="mt-7 rounded-2xl border-2 border-brand-blue bg-brand-blue-soft p-5 text-navy-900"
+          className="mt-7 rounded-2xl border border-emerald-600/35 bg-emerald-50 p-5 text-emerald-950"
+        >
+          <p className="flex items-center gap-2 text-sm font-bold text-emerald-900 sm:text-base">
+            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+            Enquiry Sent Successfully
+          </p>
+          <p className="mt-1.5 text-xs leading-relaxed text-emerald-900/90 sm:text-sm">
+            Your site assessment request has been emailed directly to{' '}
+            <strong>{COMPANY.email}</strong>. Our Bengaluru team will respond shortly.
+          </p>
+        </div>
+      )}
+
+      {!sentSuccess && sendError && preparedMailto && (
+        <div
+          role="alert"
+          className="mt-7 rounded-2xl border border-amber-500/40 bg-amber-50 p-5 text-navy-900"
         >
           <p className="flex items-center gap-2 text-sm font-bold text-navy-900">
-            <Mail className="h-4 w-4 text-brand-blue" aria-hidden="true" />
-            Enquiry Draft Ready to Send
+            <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+            Automatic delivery unavailable — fallback ready
           </p>
           <p className="mt-2 text-xs leading-relaxed text-ink-700 sm:text-sm">
-            Because this website does not use a server-side form backend, your enquiry has{' '}
-            <strong>not</strong> been auto-submitted. Click below to open your email client or
-            copy the details directly to <strong>{COMPANY.email}</strong>.
+            {sendError} Click below to open a pre-filled email or copy your enquiry text directly to{' '}
+            <strong>{COMPANY.email}</strong>.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <a

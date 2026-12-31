@@ -19,6 +19,7 @@ import {
   Home,
   Hotel,
   Layers,
+  Loader2,
   Mail,
   MapPin,
   Pause,
@@ -420,6 +421,10 @@ export function HomePage() {
   const [message, setMessage] = useState('');
   const [services, setServices] = useState<string[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [honeypot, setHoneypot] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [sentSuccess, setSentSuccess] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [dispatchInfo, setDispatchInfo] = useState<{ mailto: string; text: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -462,7 +467,7 @@ export function HomePage() {
     if (errors.services) setErrors((prev) => ({ ...prev, services: '' }));
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const next: Record<string, string> = {};
     if (!name.trim()) next.name = 'Please enter your full name.';
@@ -498,8 +503,52 @@ export function HomePage() {
 
     const text = `To: ${COMPANY.email}\nSubject: ${subject}\n\n${body}`;
     const mailto = `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    setSubmitting(true);
+    setSentSuccess(false);
+    setSendError(null);
     setDispatchInfo({ mailto, text });
     setCopied(false);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: name.trim(),
+          company: company.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          propertyType: property,
+          services,
+          siteLocation: location.trim(),
+          message: message.trim(),
+          website: honeypot,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        throw new Error(json.error || 'Could not send enquiry via server.');
+      }
+      setSentSuccess(true);
+      setDispatchInfo(null);
+      setName('');
+      setCompany('');
+      setEmail('');
+      setPhone('');
+      setProperty('');
+      setLocation('');
+      setMessage('');
+      setServices([]);
+    } catch (err) {
+      setSendError(
+        err instanceof Error
+          ? err.message
+          : 'Automatic delivery unavailable right now. Please use the email link below.',
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleCopy = async () => {
@@ -1753,33 +1802,69 @@ export function HomePage() {
                   {errors.message && <p className="mt-1 text-xs font-medium text-red-600">{errors.message}</p>}
                 </div>
 
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  className="hidden"
+                />
+
                 <div className="flex flex-col justify-between gap-3 pt-2 sm:flex-row sm:items-center">
                   <button
                     type="submit"
-                    className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-navy-900 px-7 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-brand-blue sm:text-base"
+                    disabled={submitting}
+                    className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-navy-900 px-7 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-brand-blue disabled:opacity-65 sm:text-base"
                   >
-                    <span>Prepare Enquiry for GSS</span>
-                    <ArrowRight className="h-4 w-4 text-gold-400" aria-hidden="true" />
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin text-gold-400" aria-hidden="true" />
+                        <span>Sending Enquiry...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Send Site Assessment Request</span>
+                        <ArrowRight className="h-4 w-4 text-gold-400" aria-hidden="true" />
+                      </>
+                    )}
                   </button>
                   <span className="text-xs text-ink-500 sm:text-sm">
-                    Recipient: <strong>{COMPANY.email}</strong>
+                    Sent securely to <strong>{COMPANY.email}</strong>
                   </span>
                 </div>
               </form>
 
-              {dispatchInfo && (
+              {sentSuccess && (
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mt-6 space-y-3 rounded-2xl border-2 border-brand-blue bg-brand-blue-soft p-5"
+                  className="mt-6 space-y-2 rounded-2xl border border-emerald-600/35 bg-emerald-50 p-5"
+                >
+                  <h4 className="flex items-center gap-2 font-display text-lg font-bold text-emerald-900">
+                    <CheckCircle2 className="h-5 w-5 text-emerald-600" aria-hidden="true" />
+                    <span>Enquiry Sent Successfully</span>
+                  </h4>
+                  <p className="text-sm leading-relaxed text-emerald-900/90">
+                    Your site assessment request has been emailed directly to{' '}
+                    <strong>{COMPANY.email}</strong>. Our Bengaluru team will contact you shortly.
+                  </p>
+                </div>
+              )}
+
+              {!sentSuccess && sendError && dispatchInfo && (
+                <div
+                  role="alert"
+                  className="mt-6 space-y-3 rounded-2xl border border-amber-500/40 bg-amber-50 p-5"
                 >
                   <h4 className="font-display text-lg font-bold text-navy-900">
-                    Enquiry Formatted &amp; Ready to Send
+                    Automatic delivery unavailable — fallback ready
                   </h4>
                   <p className="text-sm leading-relaxed text-ink-700">
-                    Because this site does not use a server-side mail backend, your details have{' '}
-                    <strong>not</strong> been auto-sent. Open the pre-filled email below or copy the
-                    enquiry text directly to <strong>{COMPANY.email}</strong>.
+                    {sendError} Open the pre-filled email below or copy the enquiry text directly to{' '}
+                    <strong>{COMPANY.email}</strong>.
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <a
