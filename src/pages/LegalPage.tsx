@@ -179,26 +179,36 @@ export function LegalPage({ type }: { type: 'privacy' | 'terms' }) {
               </nav>
             </div>
 
-            <div className="rounded-2xl bg-[#071D39] p-6 text-white">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
-                Legal Contact
-              </p>
-              <p className="mt-2 text-sm text-slate-200">{COMPANY.fullAddress}</p>
-              <div className="mt-4 space-y-2.5 text-sm">
-                <a
-                  href={COMPANY.phoneHref}
-                  className="flex items-center gap-2 font-bold text-white hover:text-gold-400"
-                >
-                  <Phone className="h-4 w-4 text-gold-400" aria-hidden="true" />
-                  {COMPANY.phoneDisplay}
-                </a>
-                <a
-                  href={COMPANY.emailHref}
-                  className="flex items-center gap-2 break-all text-slate-200 hover:text-gold-400"
-                >
-                  <Mail className="h-4 w-4 text-gold-400" aria-hidden="true" />
-                  {COMPANY.email}
-                </a>
+            <div className="overflow-hidden rounded-2xl bg-[#071D39] text-white">
+              <img
+                src="/assets/services/core-apartment.webp"
+                alt="GSS Security and Facility Management Services Bengaluru office coverage"
+                width={1152}
+                height={864}
+                loading="lazy"
+                className="aspect-[16/9] w-full object-cover object-top"
+              />
+              <div className="p-6">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
+                  Legal Contact
+                </p>
+                <p className="mt-2 text-sm text-slate-200">{COMPANY.fullAddress}</p>
+                <div className="mt-4 space-y-2.5 text-sm">
+                  <a
+                    href={COMPANY.phoneHref}
+                    className="flex items-center gap-2 font-bold text-white hover:text-gold-400"
+                  >
+                    <Phone className="h-4 w-4 text-gold-400" aria-hidden="true" />
+                    {COMPANY.phoneDisplay}
+                  </a>
+                  <a
+                    href={COMPANY.emailHref}
+                    className="flex items-center gap-2 break-all text-slate-200 hover:text-gold-400"
+                  >
+                    <Mail className="h-4 w-4 text-gold-400" aria-hidden="true" />
+                    {COMPANY.email}
+                  </a>
+                </div>
               </div>
             </div>
           </aside>

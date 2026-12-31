@@ -657,6 +657,24 @@ export function TechnicalServiceView({ service }: { service: ServiceItem }) {
             </div>
           </div>
 
+          {/* Preventive Maintenance Cadence Grid */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { tag: 'Daily', title: 'Utility & Tank Rounds', desc: 'Visual checks of panels, pump rooms, overhead tanks and water levels.' },
+              { tag: 'Weekly', title: 'Leak & Lighting Audits', desc: 'Common-area fixture sweeps, plumbing drips and minor hardware checks.' },
+              { tag: 'Monthly', title: 'Preventive Calendar', desc: 'Planned service visit tracking, work-order closure and pending-items review.' },
+              { tag: 'Mandatory', title: 'Permits & Safety PPE', desc: 'High-risk electrical or STP tasks restricted to suitably qualified staff.' },
+            ].map((cad) => (
+              <div key={cad.title} className="rounded-2xl border border-navy-900/10 bg-surface-bg p-5">
+                <span className="inline-block rounded-full bg-navy-900 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-gold-400">
+                  {cad.tag}
+                </span>
+                <h3 className="mt-3 font-display text-base font-bold text-navy-900">{cad.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-500">{cad.desc}</p>
+              </div>
+            ))}
+          </div>
+
           {service.note && (
             <div className="flex items-start gap-3 rounded-2xl border border-brand-blue/25 bg-brand-blue-soft p-5 text-sm text-navy-900">
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-brand-blue" aria-hidden="true" />
@@ -766,6 +784,44 @@ export function QrtServiceView({ service }: { service: ServiceItem }) {
 
       <section className="bg-surface-bg py-16 lg:py-24">
         <div className="site-container space-y-8">
+          {/* Real QRT Officers Operations Showcase */}
+          <div className="grid items-center gap-8 overflow-hidden rounded-3xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-8 lg:grid-cols-12">
+            <div className="overflow-hidden rounded-2xl bg-navy-900 lg:col-span-5">
+              <img
+                src="/assets/services/core-qrt.webp"
+                alt="Two uniformed GSS QRT security officers coordinating via radio and CCTV monitors"
+                width={1152}
+                height={864}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover object-top"
+              />
+            </div>
+            <div className="lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-blue">
+                Coordinated Communication
+              </p>
+              <h2 className="mt-1.5 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+                Built to support site teams during urgent alerts.
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-500 sm:text-base">
+                Every QRT arrangement is customised for eligible sites with approved communication
+                channels, designated personnel, safe scene-observation protocols and documented
+                post-incident reports.
+              </p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                {['Approved Alert Channel', 'Emergency Liaison', 'Post-Incident Log'].map((tag) => (
+                  <div
+                    key={tag}
+                    className="flex items-center gap-2 rounded-xl border border-navy-900/10 bg-surface-bg px-3.5 py-2.5 text-xs font-bold text-navy-900"
+                  >
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-blue" aria-hidden="true" />
+                    <span>{tag}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
           <div className="grid gap-6 lg:grid-cols-2">
             {service.detailedSections.map((sec) => (
               <div
@@ -919,6 +975,47 @@ export function AmenitiesServiceView({ service }: { service: ServiceItem }) {
                 </div>
               );
             })}
+          </div>
+
+          {/* Supporting Care Schedule Strip */}
+          <div className="mt-12 grid items-center gap-6 overflow-hidden rounded-3xl border border-navy-900/10 bg-white p-5 shadow-sm sm:p-8 lg:grid-cols-12">
+            <div className="grid grid-cols-2 gap-3 lg:col-span-6">
+              <img
+                src="/assets/services/core-housekeeping.webp"
+                alt="Uniformed housekeeping staff maintaining shared commercial areas"
+                width={1152}
+                height={864}
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-2xl object-cover object-top"
+              />
+              <img
+                src="/assets/services/core-apartment.webp"
+                alt="Uniformed security guard stationed at landscaped gated community entrance"
+                width={1152}
+                height={864}
+                loading="lazy"
+                className="aspect-[4/3] w-full rounded-2xl object-cover object-top"
+              />
+            </div>
+            <div className="lg:col-span-6">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-blue">
+                Aligned Property Care
+              </p>
+              <h3 className="mt-1.5 font-display text-2xl font-bold text-navy-900">
+                One routine across grounds, lobbies &amp; clubhouses.
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-500">
+                Amenities teams coordinate directly with housekeeping and gate security so pool
+                areas, gardens, waste bays and common lobbies stay clean and guest-ready.
+              </p>
+              <Link
+                to="/contact?service=Amenities%20%26%20Outdoor%20Services"
+                className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-navy-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-blue"
+              >
+                <span>Schedule Property Walkthrough</span>
+                <ArrowRight className="h-4 w-4 text-gold-400" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

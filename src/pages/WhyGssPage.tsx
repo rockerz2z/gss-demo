@@ -269,6 +269,60 @@ export function WhyGssPage() {
         </div>
       </section>
 
+      {/* Operations in Action Photo Strip */}
+      <section className="border-t border-navy-900/10 bg-surface-bg py-16">
+        <div className="site-container">
+          <div className="mb-8 max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-blue">
+              In Daily Practice
+            </p>
+            <h2 className="mt-1.5 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+              Discipline you can see on every shift.
+            </h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              {
+                img: '/assets/services/core-security.webp',
+                alt: 'Indian corporate security guard checking visitor pass beside turnstiles',
+                label: 'Visible Turnout & Access Control',
+                desc: 'Uniformed personnel following post orders, visitor logs and handover records.',
+              },
+              {
+                img: '/assets/services/core-housekeeping.webp',
+                alt: 'Two uniformed housekeeping staff maintaining elevator doors inside a marble lobby',
+                label: 'Zoned Hygiene & Audits',
+                desc: 'Scheduled cleaning charts, safe chemicals and signed supervisor inspections.',
+              },
+              {
+                img: '/assets/services/core-qrt.webp',
+                alt: 'Two QRT officers coordinating via walkie-talkie and CCTV monitors',
+                label: 'Control-Room Oversight',
+                desc: 'Clear escalation channels and timely reporting when attention is needed.',
+              },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="overflow-hidden rounded-3xl border border-navy-900/10 bg-white shadow-sm"
+              >
+                <img
+                  src={item.img}
+                  alt={item.alt}
+                  width={1152}
+                  height={864}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover object-top"
+                />
+                <div className="p-5">
+                  <h3 className="font-display text-lg font-bold text-navy-900">{item.label}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <PageNavigator
         prev={{ label: 'Industries', to: '/industries' }}
         center={{ label: 'All Services', to: '/services' }}

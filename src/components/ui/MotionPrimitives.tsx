@@ -28,7 +28,7 @@ export function RevealText({
   }
 
   return (
-    <span className={`block overflow-hidden ${className}`}>
+    <span className={`block overflow-hidden pb-[0.12em] -mb-[0.12em] ${className}`}>
       <motion.span
         className="block"
         initial={{ y: '105%', opacity: 0 }}

@@ -132,38 +132,74 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* Quick Answers Strip */}
+      {/* 3-Step Walkthrough Visual Strip + Quick Answers */}
       <section className="border-t border-navy-900/10 bg-white py-16">
-        <div className="site-container">
-          <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-blue">
-                <HelpCircle className="h-4 w-4" aria-hidden="true" />
-                Before You Reach Out
-              </p>
-              <h2 className="mt-1 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
-                Quick enquiry answers.
-              </h2>
+        <div className="site-container space-y-12">
+          <div className="grid items-center gap-8 rounded-3xl border border-navy-900/10 bg-surface-bg p-6 sm:p-8 lg:grid-cols-12">
+            <div className="overflow-hidden rounded-2xl bg-navy-900 lg:col-span-5">
+              <img
+                src="/assets/services/core-security.webp"
+                alt="Uniformed GSS corporate security guard at a modern Bengaluru office lobby"
+                width={1152}
+                height={864}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover object-top"
+              />
             </div>
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-navy-900"
-            >
-              <span>Browse All Services</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-blue">
+                What Happens Next
+              </p>
+              <h2 className="mt-1.5 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+                Three clear steps after you send your enquiry.
+              </h2>
+              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                {[
+                  { n: '01', t: 'Requirement Call', d: 'Confirm property type, shift needs and priorities.' },
+                  { n: '02', t: 'Site Walkthrough', d: 'Assess gates, common areas, assets and risks.' },
+                  { n: '03', t: 'Custom Proposal', d: 'Share scope, staffing plan and transparent pricing.' },
+                ].map((s) => (
+                  <div key={s.n} className="rounded-2xl border border-navy-900/10 bg-white p-4">
+                    <span className="font-mono text-xs font-bold text-gold-600">{s.n}</span>
+                    <h3 className="mt-1 font-display text-sm font-bold text-navy-900">{s.t}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-500">{s.d}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-3">
-            {FAQS.slice(7, 10).map((faq) => (
-              <div
-                key={faq.question}
-                className="rounded-2xl border border-navy-900/10 bg-surface-bg p-6"
-              >
-                <h3 className="font-display text-base font-bold text-navy-900">{faq.question}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-500">{faq.answer}</p>
+          <div>
+            <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-brand-blue">
+                  <HelpCircle className="h-4 w-4" aria-hidden="true" />
+                  Before You Reach Out
+                </p>
+                <h2 className="mt-1 font-display text-2xl font-bold text-navy-900 sm:text-3xl">
+                  Quick enquiry answers.
+                </h2>
               </div>
-            ))}
+              <Link
+                to="/faq"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-navy-900"
+              >
+                <span>Open Full FAQ</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-3">
+              {FAQS.slice(7, 10).map((faq) => (
+                <div
+                  key={faq.question}
+                  className="rounded-2xl border border-navy-900/10 bg-surface-bg p-6"
+                >
+                  <h3 className="font-display text-base font-bold text-navy-900">{faq.question}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-500">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
